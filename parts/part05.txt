@@ -1,0 +1,95 @@
+ppens when something is true. Use the present after if and will in the result.|[If] you heat ice, it melts.;;[If] it rains, we will stay home.
+If, the imagined condition|To talk about something unlikely, use the past after if and would in the result.|[If] I won the lottery, I would travel the world.;;[If] she were taller, she would join the team.
+Who|Who adds information about a person.|The girl [who] sits next to me is new.;;I know a man [who] speaks five languages.
+Which|Which adds information about a thing. Use commas if the information is extra.|The book, [which] I borrowed, was long.;;We visited a museum [which] opened last year.
+That|That adds necessary information about a thing or person. No commas are needed.|The movie [that] we saw was funny.;;This is the key [that] opens the gate.
+Whose|Whose shows who something belongs to.|I met a boy [whose] father is a pilot.;;She has a friend [whose] dog can swim.
+Have and has done|Use have or has with a past action that matters now.|I [have finished] my homework.;;She [has lived] here for ten years.
+Had done|Use had with an action that happened before another past action.|When we arrived, the film [had started].;;He [had eaten] before he came.
+The passive|In the passive the thing that receives the action comes first.|The window [was broken] by the ball.;;English [is spoken] in many countries.
+Reporting speech|When you report what someone said, the tense often moves back.|She said that she [was] tired.;;He told me that he [would] call later.
+The -ing noun|A verb with -ing can act as a noun at the start of a sentence.|[Swimming] keeps you healthy.;;She enjoys [reading] at night.
+To show purpose|Use to and a verb to say why someone does something.|I went to the store [to buy] milk.;;She saves money [to travel].
+Too and enough|Too means more than needed. Enough means as much as needed.|The tea is [too] hot to drink.;;He is old [enough] to drive.
+So that|So that and so...that show a result or a purpose.|She spoke slowly [so that] everyone could understand.;;The box was [so] heavy [that] I could not lift it.
+Such that|Such goes before a noun to show a very strong result.|It was [such] a good film [that] we watched it twice.;;He made [such] a loud noise [that] the baby woke up.
+Either or and neither nor|Either...or gives two choices. Neither...nor says no to both.|You can have [either] soup [or] salad.;;[Neither] Tom [nor] Ann was late.
+Both and|Both...and puts two things together with equal weight.|[Both] my mother [and] my father are teachers.;;She is [both] smart [and] kind.
+Not only but also|Not only...but also adds a second, surprising point.|She is [not only] a doctor [but also] a writer.;;He [not only] sings [but also] plays the guitar.
+Extra detail between commas|Extra information can sit between two commas. The sentence still works without it.|My uncle[,] a famous chef[,] cooked dinner.;;Paris[,] the capital of France[,] is beautiful.
+Starting with an -ing phrase|An -ing phrase at the start can show an action that happens first.|[Opening the door,] she saw a cat.;;[Feeling tired,] he went to bed early.
+The semicolon|A semicolon joins two complete sentences that are closely connected.|It was late[;] we went home.;;The sun set[;] the stars appeared.
+Linking words between sentences|However, therefore and meanwhile link one sentence to the next.|He studied hard. [However,] he failed.;;It rained. [Therefore,] the game was cancelled.`],["Expert style","Expert: sentence patterns used by strong writers",`Parallel structure|Keep lists in the same form. Use all -ing words, or all verbs.|She likes [swimming], [running], and [cycling].;;He wants to [read], [write], and [learn].
+Not only did|Starting with not only flips the order of the helper verb and the subject.|[Not only did] she win, but she also broke the record.;;[Not only was] the food cheap, but it was delicious.
+Had I known|Had can start an imagined past condition without if.|[Had I known] about the delay, I would have left earlier.;;[Had we arrived] sooner, we would have seen the start.
+Unless|Unless means if not. It starts a condition.|[Unless] the weather improves, the festival will move indoors.;;We will not go [unless] you come too.
+Were I|Were can start an imagined present condition without if.|[Were I] you, I would apologize.;;[Were she] here, she would help.
+The it was cleft|It was...that puts strong emphasis on one part of the sentence.|[It was] Maria [who] solved the puzzle.;;[It was] in 1969 [that] humans first walked on the moon.
+The what clause|A what clause can be the subject. It puts the focus on the important idea.|[What I need] is a long rest.;;[What surprised me] was the silence.
+Turning verbs into nouns|A noun can replace a verb to make writing sound formal.|The [decision] to close the shop surprised us.;;Their [arrival] caused excitement.
+Despite and in spite of|Despite is followed by a noun or an -ing word, not by a full clause.|[Despite] the rain, we had fun.;;She smiled [in spite of] feeling nervous.
+Leaving out repeated words|Leave out words that the reader can guess to avoid repetition.|Tom likes tea, and Ann [ ] coffee.;;Some people walk, others [ ] drive.
+Absolute phrases|An absolute phrase adds a scene with its own noun and an -ing or -ed word.|[Her hands shaking,] she opened the letter.;;[The work finished,] we went home.
+Tricky agreement|The verb agrees with the real subject, not the words close to it.|The box of pencils [is] on the desk.;;Neither the teacher nor the students [were] ready.
+Dangling modifiers|An opening phrase must describe the subject that follows it.|[Walking home,] I saw a rainbow.;;[Tired after the trip,] we slept at once.
+Misplaced modifiers|Put a describing word right next to the word it describes.|She [nearly] finished the whole book.;;I saw a dog [with a long tail] in the park.
+The colon|A colon introduces a list or an explanation after a complete sentence.|I packed three things[:] a map, a torch, and water.;;She had one goal[:] to win.
+Dashes|A dash adds a strong break or extra information in the middle or end.|My brother[—]who hates mornings[—]woke up early.;;She had one fear[—]heights.
+Side information in brackets|Brackets hold side information the reader can skip.|The museum (built in 1890) is open daily.;;He finally agreed (after a long talk).
+Rhetorical questions|A rhetorical question makes the reader think and does not need an answer.|Who would not want to be happy?;;Is it fair that some children cannot go to school?
+Three in a row|Three parallel parts in a row sound complete and strong.|We came, we saw, we conquered.;;The room was dark, cold, and silent.
+Long and short sentences|Mix short and long sentences. A short sentence after a long one adds punch.|The storm raged all night, tearing branches from trees. Then silence.;;I waited. And waited.
+Active or passive|Choose active when the doer matters and passive when the receiver matters.|The chef cooked the meal.;;The meal was cooked in a wood oven.
+Careful claims|Words like may, might and perhaps make a claim careful and honest.|This [may] explain the results.;;[Perhaps] the plan [might] work.
+Emphasis with do|Do before a verb adds emphasis and is also used for correction.|I [do] understand your point.;;She [did] call you yesterday.
+After suggest and insist|After verbs like suggest and insist, use the base form of the verb.|I suggest that he [leave] early.;;She insisted that the report [be] finished.
+Questions inside sentences|When a question is inside a sentence, use normal word order and no question mark.|Can you tell me [where the station is]?;;I wonder [what she wants].`],["Mastery of sentences","Expert: build clear and powerful paragraphs",`Combining three sentences|Join short sentences to make one clear one. Cut repeated words.|The boy was tired and hungry, so he went home.;;The park, which is old and quiet, has a lake.
+Cutting extra words|Cut words that add nothing. Short, exact sentences are strong.|We left [because] it rained.;;The answer is [simple].
+Strong verbs|A strong verb says more than a weak verb plus an adverb.|She [sprinted] to the gate.;;The crowd [roared].
+Exact nouns|An exact noun is clearer than a general noun with an adjective.|A [puppy] ran across the lawn.;;She wore a [scarf].
+The topic sentence|The first sentence of a paragraph tells the main idea.|Sleep is important for good health.;;Cities are becoming greener.
+Supporting sentences|After the main idea, give reasons, facts or examples.|It helps the brain store memories.;;Many cities plant trees along streets.
+The concluding sentence|End with a sentence that closes the idea and links to the next one.|In short, rest is not a luxury but a need.;;For these reasons, green cities are healthier.
+Transitions between sentences|Words like also, next and in addition show how sentences connect.|[Also,] exercise lifts your mood.;;[Next,] add the milk.
+Showing contrast|On the other hand, still and yet show a contrast.|Cars are fast; [on the other hand,] bikes are cheaper.;;It was late, [yet] we kept working.
+Showing cause and effect|As a result and consequently show an effect. Because of shows a cause.|He missed the bus. [As a result,] he was late.;;[Because of] the storm, the flight was delayed.
+Showing similarity|Similarly, likewise and just as show a likeness.|Dogs need exercise; [similarly,] cats need play.;;[Just as] a plant needs water, a child needs love.
+Showing sequence|First, second, afterward and in the end show the order of steps.|[First,] heat the pan.;;[In the end,] the team won.
+Giving examples|For example and such as introduce an example.|Many fruits, [such as] mangoes, are sweet.;;Some animals sleep little; [for example,] giraffes.
+Formal and informal|Formal writing avoids short forms and slang. Informal writing allows them.|I do not agree with this proposal.;;I don't really buy that idea.
+Avoiding repetition|Replace repeated words with pronouns or synonyms.|Sara lost her keys, so she searched everywhere.;;The film was great; the acting was superb.
+Writing what people say|Put spoken words in quotation marks and use a comma before them.|She said[,] "I will be there at six.";;"I am ready," he said.
+Apostrophes|Use an apostrophe for a missing letter or to show that something belongs to someone.|They [don't] know the answer.;;The [teacher's] desk is tidy.
+Its and it's|It's means it is or it has. Its shows that something belongs to it.|[It's] raining today.;;The dog wagged [its] tail.
+Their, there and they're|Their shows belonging, there shows place and they're means they are.|[Their] car is red.;;Put it over [there].;;[They're] coming soon.
+Affect and effect|Affect is usually a verb. Effect is usually a noun.|The weather will [affect] our plans.;;The medicine had a good [effect].
+Fewer and less|Use fewer with things you can count and less with things you cannot.|There are [fewer] cars today.;;I drink [less] milk now.
+Who and whom|Use who for the doer and whom for the receiver of the action.|[Who] called you?;;To [whom] did you give the book?
+Avoiding double negatives|One negative word in a clause is enough.|I do not have [any] money.;;She never says [anything].
+Proofreading|Before you finish, check capital letters, end marks, spelling and missing words.|Check: does each sentence start with a capital letter?;;Check: does each sentence end with . ? or !
+Putting it all together|Write a short paragraph: a main idea, two supports, and a closing sentence.|Reading is a great habit. It builds your vocabulary. It also improves your focus. So read a little every day.;;Walking is good exercise. It needs no equipment. It also clears your mind. So take a walk today.`]];
+const parseM=r=>{let F=null;const out=[];r.trim().split("\n").forEach(l=>{if(l[0]==="@"){const q=l.slice(1).split("|");F={t:q[0],n:q[1]};return}const q=l.split("|");out.push({f:F,w:q[0],m:q[2],e:q[3],P:q[1].split(";").map(x=>{const z=x.split(":");return{p:z[0],k:z[1],m:z.slice(2).join(":")}})})});return out};
+const MU=MRAW.map(([t,d,r])=>({t,d,W:parseM(r)}));
+MU[MU.length-1].free=true;
+const SU=SRAW.map(([t,d,r])=>({t,d,L:r.trim().split("\n").map(l=>{const q=l.split("|");return{t:q[0],e:q[1],ex:q[2].split(";;")}})}));
+let SUN=0;
+const SENT=[
+["The cat sat on the mat.","I like to eat red apples.","We play in the park.","My dog can run fast.","She has a blue bag.","He reads a book today.","They go to school.","The sun is very hot."],
+["My brother and I walk to school every morning.","Can you help me find my red jacket?","We are going to the library after lunch.","The little bird sings a happy song.","Please close the door because it is cold.","Our teacher gave us new books today.","Why did the children leave so early?","I will call you when I get home."],
+["Although it was raining, we decided to play outside.","The students who finished early read quietly at their desks.","After she cleaned her room, she watched a movie.","If you practice every day, you will improve quickly.","The museum, which opened last year, is free on Sundays.","Neither the teacher nor the students noticed the noise.","He asked whether the library was open on holidays.","While we were eating dinner, the power went out."],
+["Having finished the exam, the students waited nervously for the results.","The committee, despite several objections, approved the new plan.","Not only did she win the race, but she also broke the record.","Unless the weather improves, the festival will be moved indoors.","The author whose novel won the prize will speak tonight.","Had I known about the delay, I would have left earlier.","Because the evidence was incomplete, the judge postponed her decision.","The scientists carefully recorded every result they observed."]
+];
+const SENT_LESSON=[
+["Every sentence starts with a <b>capital letter</b> and ends with <b>. ? !</b>","A simple sentence tells <b>who</b> and <b>what they do</b>: The cat (who) sat (does).","Words must be in the right order."],
+["Join ideas with <b>and</b>, <b>but</b>, <b>because</b>, <b>so</b>.","Questions often start with <b>Can, Why, Do, Is</b> and end with <b>?</b>","Time words (<b>every morning, after lunch</b>) can go at the start or end."],
+["A <b>complex sentence</b> joins a main idea with a helper idea: <b>Although</b> it rained, we played.","Use a comma after an opening helper idea.","Words like <b>who, which, while, if, whether</b> add detail."],
+["Long sentences can start with <b>-ing</b> phrases, <b>Not only</b>, <b>Unless</b>, or <b>Had</b>.","Extra information between commas can be removed and the sentence still works.","Check that subject and verb agree: “Neither the teacher nor the students <b>noticed</b>”."]
+];
+const WORDS=[
+[["brave","not afraid"],["tiny","very small"],["huge","very big"],["quiet","making little or no noise"],["gift","something you give to someone"],["angry","feeling mad"],["quick","fast"],["gentle","soft and careful"]],
+[["ancient","very old"],["delicious","tasting very good"],["enormous","extremely large"],["weary","very tired"],["journey","a long trip"],["curious","wanting to know more"],["harvest","to gather crops"],["fragile","easy to break"]],
+[["reluctant","not willing"],["abundant","more than enough"],["fortunate","lucky"],["hesitate","to pause before acting"],["ordinary","normal, not special"],["evidence","facts that show something is true"],["vivid","bright and clear"],["generous","happy to give"]],
+[["ambiguous","having more than one meaning"],["meticulous","very careful about details"],["persevere","to keep trying"],["scarce","hard to find"],["inevitable","certain to happen"],["benevolent","kind and helpful"],["pragmatic","practical"],["eloquent","speaking clearly and beautifully"]]
+];
+const NUMR=[[[1,8],[5,12],[10,16],[13,20]],[[21,39],[40,59],[60,79],[80,99]],[[100,249],[250,499],[500,749],[750,999]],[[1000,2999],[3000,4999],[5000,6999],[7000,9999]]];
+const ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
