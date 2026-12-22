@@ -1,0 +1,107 @@
+accent: say it, sounds ---------- */
+const ATIP={v:"V: put your top teeth on your bottom lip and make your voice buzz. F is the same place but with no buzz. Say “above” with a V at the end, not an F.",th:"TH: put the tip of your tongue between your teeth and blow gently. Do not change it to T, S, D or F.",bp:"B has a buzz and P has a little puff of air. Put your lips together for both.",rl:"R: the tongue does not touch the roof of the mouth. L: the tip of the tongue touches behind your top teeth.",shch:"SH is a long soft sound, like “shh”. CH is short, like a small sneeze.",w:"W: round your lips like you are going to whistle. V: top teeth touch the bottom lip.",ie:"The short I in “ship” is quick and relaxed. The long EE in “sheep” is long, with a smile.",zs:"Z has a buzz in your throat. S has no buzz. Put a hand on your throat to feel it."};
+const ATN={v:"V and F",th:"TH",bp:"B and P",rl:"R and L",shch:"SH and CH",w:"W and V",ie:"I and EE",zs:"Z and S"};
+const PW=[
+[["above","v"],["very","v"],["love","v"],["have","v"],["think","th"],["this","th"],["three","th"],["water","w"],["ship","ie"],["sheep","ie"],["red","rl"],["light","rl"],["pen","bp"],["bag","bp"],["shoe","shch"],["chair","shch"]],
+[["village","v"],["travel","v"],["seven","v"],["brother","th"],["thirty","th"],["through","th"],["library","rl"],["really","rl"],["vowel","w"],["breakfast","bp"],["machine","shch"],["zero","zs"]],
+[["vegetable","v"],["available","v"],["development","v"],["thorough","th"],["furthermore","th"],["worldwide","w"],["responsible","rl"],["particular","bp"],["pronunciation","bp"],["rhythm","th"],["nevertheless","v"],["decision","zs"]],
+[["vulnerable","v"],["vocabulary","v"],["throughout","th"],["thoroughly","th"],["phenomenon","v"],["comfortable","bp"],["necessarily","rl"],["sophisticated","bp"],["worcestershire","w"],["awkwardly","w"],["fluorescent","rl"],["anemone","zs"]]];
+const PAIRS=[["v",[["vine","fine"],["very","ferry"],["veal","feel"],["leave","leaf"],["save","safe"],["vast","fast"]]],["v",[["vest","best"],["very","berry"],["van","ban"],["curve","curb"]]],["th",[["think","sink"],["three","tree"],["thank","tank"],["bath","bass"],["they","day"]]],["bp",[["pat","bat"],["pig","big"],["park","bark"],["cap","cab"],["rope","robe"]]],["rl",[["right","light"],["road","load"],["red","led"],["rice","lice"],["grass","glass"]]],["shch",[["ship","chip"],["shoe","chew"],["share","chair"],["wash","watch"]]],["w",[["west","vest"],["wine","vine"],["worse","verse"],["wail","vale"]]],["ie",[["ship","sheep"],["bit","beat"],["live","leave"],["sit","seat"],["fill","feel"]]],["zs",[["rise","rice"],["bus","buzz"],["peace","peas"],["price","prize"]]]];
+let AC={i:0,res:null,busy:false};
+const normW=x=>String(x||"").toLowerCase().replace(/[^a-z\u00e0-\u00ff']/g,"");
+function accSubs(a,b){const n=a.length,m=b.length,D=[];for(let i=0;i<=n;i++){D[i]=[i];}for(let j=1;j<=m;j++)D[0][j]=j;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ let i=n,j=m;const out=[];while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){if(a[i-1]!==b[j-1])out.push([a[i-1],b[j-1]]);i--;j--}else if(i>0&&D[i][j]===D[i-1][j]+1){out.push([a[i-1],""]);i--}else{out.push(["",b[j-1]]);j--}}return out.reverse()}
+function accTip(target,heard){const subs=accSubs(target,heard),has=(x,y)=>subs.some(s=>s[0]===x&&s[1]===y);
+ if(has("v","f"))return["You said F where V is needed.","v"];if(has("v","b"))return["You said B where V is needed.","v"];if(has("v","w")||has("w","v"))return["V and W sound different.","w"];
+ if(has("f","v"))return["You said V where F is needed.","v"];
+ if(/th/.test(target)&&!/th/.test(heard))return["The TH sound did not come through.","th"];
+ if(has("p","b")||has("b","p"))return["B and P got mixed up.","bp"];if(has("r","l")||has("l","r"))return["R and L got mixed up.","rl"];
+ if(/sh/.test(target)&&/ch/.test(heard)||/ch/.test(target)&&/sh/.test(heard))return["SH and CH got mixed up.","shch"];
+ if(has("s","z")||has("z","s"))return["S and Z got mixed up.","zs"];
+ return["",null]}
+function vAccent(tab){
+ tab=tab||"say";const st=stageOf(S.profile.level||1),L=PW[st];if(AC.i>=L.length)AC.i=0;
+ const said=L.filter(x=>S.acc[x[0]]).length,w=L[AC.i];
+ const nav=secBar("a",tab);
+ let body="";
+ if(tab==="say"){const r=AC.res;
+  body=`<p class="small mute" style="text-align:center;margin:0 0 6px;color:var(--accent);font-weight:700">You said ${said} of ${L.length} words right</p><div class="bar" style="margin:0 0 12px"><i style="width:${said/L.length*100}%"></i></div>
+  <div class="card stack" style="text-align:center"><div class="small mute">Word ${AC.i+1} of ${L.length}</div><div class="fw" style="font-size:40px"><span class="dw">${esc(w[0])}</span></div>
+  <div class="note" style="text-align:left"><b>Sound to watch: ${ATN[w[1]]}</b><br>${esc(ATIP[w[1]])}</div>
+  <div class="row" style="justify-content:center"><button class="btn alt" data-act="hear" data-w="${esc(w[0])}">🔊 Listen</button><button class="btn" data-act="accSay">${AC.busy?"Listening…":"🎤 Say it"}</button></div>
+  ${r?`<div class="note" style="text-align:left;border-left:4px solid ${r.ok?"var(--good,#5fd4a0)":"var(--bad)"}">${r.html}</div>`:""}
+  ${r&&r.self?`<div class="row" style="justify-content:center"><button class="btn" data-act="accSelf" data-ok="1">I said it right</button><button class="btn ghost" data-act="accSelf" data-ok="0">I need more practice</button></div>`:""}
+  <div class="fcnav"><button class="btn ghost sm" data-act="accMove" data-d="-1">‹ Back</button><span class="small mute">${AC.i+1} / ${L.length}</span><button class="btn ghost sm" data-act="accMove" data-d="1">Next ›</button></div></div>
+  <p class="small mute" style="text-align:center">Tap Say it and say the word out loud. The mic needs Chrome and your permission.</p>`}
+ else{body=`<p class="mute small" style="margin:0 0 10px">Some sounds are easy to mix up. Listen to each pair, then play the listening game.</p>
+  <p><button class="btn" data-act="accGame">👂 Listening game: 8 questions</button></p>
+  ${PAIRS.map(([k,ps])=>`<div class="card stack" style="margin-top:12px"><b>${ATN[k]}</b><div class="small mute">${esc(ATIP[k])}</div><div class="chips">${ps.map(p=>`<span class="chip2" style="display:inline-flex;gap:6px;align-items:center"><button class="btn ghost sm" data-act="hear" data-w="${p[0]}">🔊 ${p[0]}</button><button class="btn ghost sm" data-act="hear" data-w="${p[1]}">🔊 ${p[1]}</button></span>`).join("")}</div></div>`).join("")}`}
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>${t("s_accent")}</h2>${body}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=nav;
+}
+function accRate(ok,w){if(ok)S.acc[w]=1;save()}
+function accSay(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=stageOf(S.profile.level||1),w=PW[st][AC.i];
+ const selfCheck=msg=>{AC.busy=false;AC.res={ok:false,self:true,html:`${esc(msg)}<br>Say the word, listen again, then tell me how it went.`};vAccent("say")};
+ if(!SR){selfCheck("Speech checking is not available in this viewer. Open the site in Chrome to get an automatic check.");return}
+ let rec;try{rec=new SR()}catch(e){selfCheck("The microphone is blocked here.");return}
+ rec.lang=S.set.vLang||"en-US";rec.interimResults=false;rec.maxAlternatives=5;AC.busy=true;AC.res=null;vAccent("say");
+ let got=false;
+ rec.onresult=ev=>{got=true;AC.busy=false;const alts=[...ev.results[0]].map(a=>normW(a.transcript.split(" ")[0]===undefined?"":a.transcript)),all=[...ev.results[0]].map(a=>String(a.transcript).trim()),tg=normW(w[0]);
+  const hit=ev.results[0].length&&[...ev.results[0]].some(a=>normW(a.transcript)===tg);
+  if(hit){accRate(true,w[0]);AC.res={ok:true,html:`<b>Great!</b> I heard “${esc(w[0])}”. Your accent is clear on this word.`}}
+  else{const top=all[0]||"",hw=normW(top.replace(/\s+/g,"")),[msg,k]=accTip(tg,hw);
+   AC.res={ok:false,html:`<b>Not quite.</b> I heard “${esc(top)||"nothing clear"}”. The word is “${esc(w[0])}”.${msg?`<br>${esc(msg)}`:""}${k?`<br>${esc(ATIP[k])}`:`<br>Listen again, say it slowly, then try once more.`}`}}
+  vAccent("say")};
+ rec.onerror=ev=>{if(got)return;const e=ev&&ev.error||"";if(e==="no-speech"){AC.busy=false;AC.res={ok:false,html:"I did not hear anything. Tap Say it and speak after the beep."};vAccent("say")}else selfCheck("The microphone is blocked here. In Chrome, allow the microphone for this site.")};
+ rec.onend=()=>{if(AC.busy&&!got){AC.busy=false;AC.res={ok:false,html:"I did not hear anything. Tap Say it and try again."};vAccent("say")}};
+ try{rec.start()}catch(e){selfCheck("The microphone could not start.")}}
+let AG=null;
+function accGame(){const qs=[];for(let n=0;n<8;n++){const g=PAIRS[Math.floor(Math.random()*PAIRS.length)],p=g[1][Math.floor(Math.random()*g[1].length)],k=Math.random()<.5?0:1;qs.push({k:g[0],ans:p[k],opts:shuffle(p.slice())})}AG={qs,i:0,s:0,done:false};vAccGame()}
+function vAccGame(){
+ const g=AG;if(g.i>=g.qs.length){app.innerHTML=`<button class="back" data-act="accTab" data-t="sounds">← Sounds</button><div class="card stack" style="text-align:center"><h2>${g.s} of ${g.qs.length} right</h2><p class="mute">${g.s>=6?"Your ears are sharp!":"Listen to the pairs again and play once more."}</p><div class="row" style="justify-content:center"><button class="btn" data-act="accGame">Play again</button><button class="btn ghost" data-act="accTab" data-t="sounds">Back</button></div></div>`;$("#bnav").innerHTML="";return}
+ const q=g.qs[g.i];
+ app.innerHTML=`<button class="back" data-act="accTab" data-t="sounds">← Sounds</button><div class="card stack"><div class="qhead"><b>Listening game</b><span class="mute small">Question ${g.i+1} of ${g.qs.length}</span></div><div class="bar"><i style="width:${g.i/g.qs.length*100}%"></i></div><div class="q">Which word did you hear?</div><p style="margin:0"><button class="btn alt" data-act="hear" data-w="${q.ans}">🔊 Play the word</button></p><div class="opts">${q.opts.map(o=>`<button class="opt" data-act="accPick" data-w="${o}">${o}</button>`).join("")}</div><div id="fb"></div></div>`;
+ $("#bnav").innerHTML="";setTimeout(()=>speak(q.ans),300)}
+function vHub(sec){
+ const L=S.profile.level,items=sec==="basics"?[["words",t("s_words"),"Match each meaning to the right word."],["nums",t("s_nums"),"Write numbers in words."],["write",t("s_write"),"Write full sentences. Capital letter, end mark and length are checked."]]:[["spell",t("s_spell"),"Listen or read the clue, then type the word. One wrong letter is wrong."],["accent",t("s_accent"),"Say words out loud and get tips on sounds like V and F, plus stress and accent marks."]];
+ const quiz=items.map(([k,t,d],i)=>`<button class="sec" data-act="${k==="accent"?"accentHome":"quiz"}" data-s="${k}"><span class="n">${i+1}</span><h3>${t}</h3><p>${d}</p>${secDone(L,k)?`<span class="done">Passed</span>`:""}</button>`).join("");
+ if(sec==="basics"){
+  app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(L)})}</button><h2>${t("h_basics")}</h2><p class="mute small" style="margin:4px 0 0">The basics of the EL. Start with flashcards, then practice.</p>
+  <h3 class="ptools">Flashcards</h3><div class="secs compact">${deckList().map((D,i)=>`<button class="sec" data-act="deck" data-id="${D.id}"><span class="n">${i+1}</span><h3>${esc(D.t)}</h3><p>${esc(D.d)}</p><span class="done">${Math.min(S.fc[D.id]||0,D.cards.length)}/${D.cards.length}</span></button>`).join("")}</div>
+  <h3 class="ptools">Practice</h3><div class="secs compact">${quiz}</div>`;return}
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(L)})}</button><h2>${t("h_accsp")}</h2><div class="secs compact" style="margin-top:14px">${quiz}</div>`;
+}
+function vTestIntro(){
+ const L=S.profile.level,left=triesLeft(L);
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(L)})}</button><div class="card stack"><h2>${lvName(L)} test</h2><ul class="tight"><li>12 questions: reading, morphemes, sentences, vocabulary and spelling.</li><li>You have ${S.set.testMin} minutes. The test submits itself when time runs out.</li><li>No hints and no feedback until you finish.</li><li>Scores: 90%+ Advanced, 70%+ Proficient, 50%+ Basic, below that Below Basic.</li><li><b>Tries left on this level: ${left===Infinity?"unlimited":left}</b></li></ul><div class="row"><button class="btn" data-act="quiz" data-s="test" ${left===0?"disabled":""}>Start the test</button>${left===0&&isOwner()?`<button class="btn ghost" data-act="resetTries">Reset tries</button>`:""}</div></div>`;
+}
+function vReport(){app.innerHTML=`<button class="back" data-act="goHome">← ${t("back")}</button><div class="card stack"><h2>Score report</h2><pre class="rep">${esc(reportText())}</pre><div><button class="btn" data-act="copyReport">Copy report</button></div></div>`}
+function vMyWords(){app.innerHTML=`<button class="back" data-act="goHome">← ${t("back")}</button><div class="card stack"><h2>${t("s_mywords")}</h2><p class="mute" style="margin:0">Add one word per line. Add a clue after a dash, like: rhythm - a regular beat in music</p><label class="f" for="wl">Your words<textarea id="wl" rows="8">${esc(S.words.map(x=>x.d?x.w+" - "+x.d:x.w).join("\n"))}</textarea></label><div class="row"><button class="btn" data-act="practiceWords">Save and practice</button><button class="btn ghost" data-act="saveWords">Save</button></div></div>`}
+function vDash(){
+ const rows=[...Array(16)].map((_,i)=>{const L=i+1,v=Object.values(S.progress[L]||{});return{L,avg:v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}});
+ const all=Object.values(S.progress).flatMap(p=>Object.values(p)),avg=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length):0,passed=all.filter(x=>x>=70).length;
+ const by={};Object.values(S.progress).forEach(p=>Object.entries(p).forEach(([k,v])=>(by[k]=by[k]||[]).push(v)));
+ const weak=Object.entries(by).map(([k,a])=>[k,Math.round(a.reduce((x,y)=>x+y,0)/a.length)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("back")}</button><div class="hero" style="padding-top:0"><h1>Progress dashboard</h1></div>
+ <div class="tiles"><div class="tile"><b>${avg}%</b><span>Average score</span></div><div class="tile"><b>${all.length}</b><span>Activities done</span></div><div class="tile"><b>${passed}</b><span>Passed (70%+)</span></div><div class="tile"><b>${S.streak.n}</b><span>Day streak</span></div></div>
+ <div class="card" style="margin-top:14px"><b>Average by level</b>${rows.map(r=>`<div class="brow"><span>${lvName(r.L)}</span><span class="bar2"><i style="width:${r.avg||0}%"></i></span><span>${r.avg==null?"-":r.avg+"%"}</span></div>`).join("")}</div>
+ <div class="card" style="margin-top:14px"><b>Practice these next</b>${weak.length?`<ul class="tight">${weak.map(([k,v])=>`<li>${SECTIONS[k]}: ${v}% average</li>`).join("")}</ul>`:`<p class="mute" style="margin:6px 0 0">Finish a few activities and your weakest skills show up here.</p>`}</div>`;
+}
+/* ---------- quiz runner ---------- */
+function startQuiz(sec){
+ $("#bnav").innerHTML="";
+ const L=S.profile.level;
+ R={sec,L,unit:SUN,qs:sec==="stest"?sentTestQs(SUN):sec==="wrongs"?wrongQs():build(sec,L),i:0,score:0,log:[],test:sec==="test",bee:sec==="bee",checked:false,cur:{}};
+ if(R.test){R.tEnd=Date.now()+S.set.testMin*60000;R.timer=setInterval(tick,1000)}
+ renderQ();
+}
+function tick(){const el=$("#timer"),left=Math.max(0,R.tEnd-Date.now());if(el){const x=Math.ceil(left/1000);el.textContent=R.bee?x+"s":Math.floor(x/60)+":"+String(x%60).padStart(2,"0")}if(left<=0){if(R.bee){if(!R.checked)check();stopTimer()}else finish()}}
+const KEYS=["é","è","ê","ë","á","à","â","ä","í","ï","ó","ô","ö","ú","ü","ñ","ç"];
+function renderQ(){
+ const q=R.qs[R.i];R.checked=false;R.cur={placed:[],sel:null};
+ let body="";
+ if(q.passage)body+=`<div class="passage">${esc(q.passage)}</div>`;
+ body+=`<div class="q">${esc(q.q)}</div>`;
+ if(q.t==="mc")body+=`<div class="opts" role="radiogroup">${
