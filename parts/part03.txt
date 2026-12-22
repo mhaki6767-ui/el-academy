@@ -1,0 +1,141 @@
+insubordinate|in-:p:not;sub-:p:under;ordin:r:order;-ate:s:having the quality of|not willing to obey orders|The insubordinate soldier ignored the command.
+contemporary|con-:p:with;tempor:r:time;-ary:s:relating to|of the same time, modern|She likes contemporary art.
+temporary|tempor:r:time;-ary:s:relating to|lasting only a short time|This is a temporary fix.
+extemporaneous|ex-:p:out of;tempor:r:time;-aneous:s:having the quality of|done without preparing|He gave an extemporaneous speech.
+indefatigable|in-:p:not;de-:p:completely;fatig:r:tire;-able:s:able to be|not able to be tired out|The indefatigable runner never stopped.
+imperceptible|im-:p:not;per-:p:through;cept:r:take, seize;-ible:s:able to be|not able to be noticed|The change was almost imperceptible.
+perceive|per-:p:through;ceive:r:take|take in through the senses|I perceive a smell of smoke.
+conceive|con-:p:together;ceive:r:take|take an idea into your mind|Can you conceive such a plan?
+deceptive|de-:p:away;cept:r:take;-ive:s:having the quality of|leading you away from the truth|Appearances can be deceptive.
+susceptible|sus-:p:under;cept:r:take;-ible:s:able to be|easily affected|Young plants are susceptible to cold.
+anthropology|anthrop:r:human;-ology:s:the study of|the study of humans|Anthropology studies cultures.
+philanthropy|phil:r:love;anthrop:r:human;-y:s:a thing|love of humankind, giving to others|Her philanthropy built a school.
+misanthrope|mis-:p:hate;anthrop:r:human|a person who hates humankind|The misanthrope lived alone.
+bibliophile|biblio:r:book;-phile:s:a lover of|a lover of books|The bibliophile owns a thousand books.
+claustrophobia|claustr:r:closed space;phobia:r:fear|fear of closed spaces|The tiny lift gave him claustrophobia.
+xenophobia|xeno:r:foreign, strange;phobia:r:fear|fear of foreign people or things|Xenophobia divides communities.
+euphemism|eu-:p:good;phem:r:speak;-ism:s:a practice of|a good-sounding word for something harsh|"Passed away" is a euphemism for died.
+dysfunction|dys-:p:bad;function:r:work|bad working|The dysfunction of the system caused delays.
+eulogy|eu-:p:good;logy:r:speech|a speech of praise|He gave the eulogy at the ceremony.
+epilogue|epi-:p:upon, after;logue:r:speech|a speech after the story|The epilogue shows their later lives.
+prologue|pro-:p:before;logue:r:speech|a speech before the story|The prologue sets the scene.
+paradox|para-:p:beside, against;dox:r:opinion|an opinion that seems against itself|It is a paradox that less can be more.
+orthodox|ortho-:p:straight, right;dox:r:opinion|following the accepted opinion|He has orthodox views.
+heterogeneous|hetero-:p:different;gen:r:kind;-eous:s:having the quality of|made of different kinds|The class is heterogeneous.
+homogeneous|homo-:p:same;gen:r:kind;-eous:s:having the quality of|made of the same kind|The mixture is homogeneous.
+synonym|syn-:p:together, same;onym:r:name|a word with the same meaning|"Big" is a synonym of "large".
+antonym|ant-:p:against;onym:r:name|a word with the opposite meaning|"Cold" is an antonym of "hot".
+pseudonym|pseudo-:p:false;onym:r:name|a false name|The author used a pseudonym.
+anonymous|an-:p:without;onym:r:name;-ous:s:full of|without a name|The gift was anonymous.
+metamorphosis|meta-:p:change;morph:r:form;-osis:s:a process|a process of changing form|A caterpillar goes through metamorphosis.
+neurology|neur:r:nerve;-ology:s:the study of|the study of nerves|Neurology studies the brain.
+sympathy|sym-:p:together;path:r:feeling;-y:s:a state|feeling together with someone|She showed sympathy.
+empathy|em-:p:in;path:r:feeling;-y:s:a state|feeling inside someone else's situation|Empathy helps us understand others.
+apathy|a-:p:without;path:r:feeling;-y:s:a state|without feeling or interest|Apathy kept voters at home.
+telepathy|tele-:p:far;path:r:feeling;-y:s:a state|feeling or thought from far away|They joked about telepathy.
+antipathy|anti-:p:against;path:r:feeling;-y:s:a state|a strong feeling against something|He felt antipathy toward cruelty.`],['Education and prefix families','School words and prefixes that mean the same but are spelled differently. Open any time.',`@in- / im- / il- / ir-|All four mean “not”. They are twins. Use im- before b, m or p. Use il- before l. Use ir- before r. Use in- for the rest.
+inactive|in-:p:not;act:r:do;-ive:s:having the quality of|not doing things|The volcano is inactive.
+incorrectly|in-:p:not;correct:r:right;-ly:s:in this way|in a way that is not right|He spelled it incorrectly.
+indirectly|in-:p:not;direct:r:straight;-ly:s:in this way|not in a straight way|She told me indirectly.
+inedible|in-:p:not;ed:r:eat;-ible:s:able to be|not able to be eaten|The berries are inedible.
+impossible|im-:p:not;poss:r:able;-ible:s:able to be|not able to happen|That task is impossible.
+impatiently|im-:p:not;patient:r:able to wait calmly;-ly:s:in this way|in a way that cannot wait|He waited impatiently.
+impolitely|im-:p:not;polite:r:well-mannered;-ly:s:in this way|in a rude way|She answered impolitely.
+imperfection|im-:p:not;perfect:r:without fault;-ion:s:the state of|a state of having a fault|Every hand-made vase has an imperfection.
+illegal|il-:p:not;leg:r:law;-al:s:relating to|not allowed by law|It is illegal to steal.
+illogical|il-:p:not;log:r:reason;-ical:s:relating to|not following reason|That idea is illogical.
+illegible|il-:p:not;leg:r:read;-ible:s:able to be|not able to be read|His handwriting is illegible.
+illegally|il-:p:not;legal:r:allowed by law;-ly:s:in this way|in a way the law does not allow|They parked illegally.
+irregular|ir-:p:not;regul:r:rule;-ar:s:relating to|not following the rule|"Go" is an irregular verb.
+irresponsible|ir-:p:not;respons:r:answer, duty;-ible:s:able to be|not taking duty seriously|It is irresponsible to leave a fire.
+irrational|ir-:p:not;ration:r:reason;-al:s:relating to|not based on reason|He has an irrational fear.
+irrelevant|ir-:p:not;relev:r:related;-ant:s:having the quality of|not connected to the topic|That comment is irrelevant.
+@con- / com- / col- / cor- / co-|All mean “together” or “with”. Use com- before b, m or p. Use col- before l. Use cor- before r. Use con- for most others.
+connection|con-:p:together;nect:r:bind, tie;-ion:s:the act of|the act of tying together|The connection is weak.
+conductor|con-:p:together;duct:r:lead;-or:s:a person who|a person who leads together|The conductor raised her arms.
+concentration|con-:p:together;centr:r:center;-ation:s:the act of|bringing attention to one center|Chess needs concentration.
+confession|con-:p:together, fully;fess:r:speak;-ion:s:the act of|fully speaking the truth|He made a confession.
+combination|com-:p:together;bin:r:two by two;-ation:s:the act of|putting two or more together|Red and blue is a nice combination.
+composer|com-:p:together;pos:r:put;-er:s:a person who|a person who puts notes together|The composer wrote a song.
+completion|com-:p:completely;plet:r:fill;-ion:s:the act of|the act of filling completely|The completion of the bridge took years.
+comparison|com-:p:together;par:r:equal;-ison:s:the act of|looking at things together to see how equal they are|Make a comparison of the two.
+collection|col-:p:together;lect:r:gather;-ion:s:the act of|things gathered together|She has a stamp collection.
+collaboration|col-:p:together;labor:r:work;-ation:s:the act of|working together|The book was a collaboration.
+correspondence|cor-:p:together;respond:r:answer;-ence:s:the state of|answering each other, letters|He kept her correspondence.
+correlation|cor-:p:together;relat:r:relate;-ion:s:the state of|a link between two things|There is a correlation between sleep and mood.
+@ad- / ac- / af- / ap- / al- / ar- / as- / at-|All mean “toward” or “to”. The d changes to match the next letter: ac-cept, af-firm, ap-ply, as-sist, at-tract.
+admission|ad-:p:toward;miss:r:send;-ion:s:the act of|the act of letting someone in|Admission is free.
+advisor|ad-:p:toward;vis:r:see;-or:s:a person who|a person who looks ahead and guides|My advisor helped me.
+acceptable|ac-:p:toward;cept:r:take;-able:s:able to be|able to be taken|That answer is acceptable.
+accumulation|ac-:p:toward;cumul:r:heap;-ation:s:the act of|a heap that grows|The accumulation of snow closed the road.
+affection|af-:p:toward;fect:r:do, make;-ion:s:the state of|a warm feeling toward someone|She showed affection.
+affirmation|af-:p:toward;firm:r:strong;-ation:s:the act of|a statement that something is strong and true|She nodded in affirmation.
+aggressive|ag-:p:toward;gress:r:step;-ive:s:having the quality of|stepping toward to attack|The dog looked aggressive.
+alliance|al-:p:toward;li:r:bind;-ance:s:the state of|a bond toward each other|The two nations formed an alliance.
+application|ap-:p:toward;plic:r:fold;-ation:s:the act of|putting something to use|She filled in the application.
+appreciation|ap-:p:toward;preci:r:price, value;-ation:s:the act of|seeing the value of something|He showed appreciation.
+arrangement|ar-:p:toward;range:r:put in a line;-ment:s:the result of|things put in a line|The flower arrangement is lovely.
+assistance|as-:p:toward;sist:r:stand;-ance:s:the state of|standing by to help|He needs assistance.
+attraction|at-:p:toward;tract:r:pull;-ion:s:the act of|a pull toward something|The zoo is a popular attraction.
+attendance|at-:p:toward;tend:r:stretch;-ance:s:the state of|being present|Attendance is checked daily.
+@sub- / suc- / suf- / sug- / sup-|All mean “under” or “from below”. The b changes to match the next letter: suc-cess, suf-fer, sug-gest, sup-port.
+subtraction|sub-:p:under;tract:r:pull;-ion:s:the act of|pulling a number out|Subtraction is the opposite of addition.
+submission|sub-:p:under;miss:r:send;-ion:s:the act of|sending under another's review|The submission is due today.
+subscription|sub-:p:under;script:r:write;-ion:s:the act of|signing your name under|I pay for a subscription.
+substitution|sub-:p:under;stitut:r:set up;-ion:s:the act of|setting up another in place|A substitution was made.
+succession|suc-:p:under;cess:r:go;-ion:s:the act of|going after another|The succession of kings was peaceful.
+successful|suc-:p:under;cess:r:go;-ful:s:full of|having gone well|She is a successful baker.
+suffering|suf-:p:under;fer:r:carry;-ing:s:the act of|carrying pain|His suffering ended.
+sufficient|suf-:p:under;fic:r:make;-ient:s:having the quality of|enough for a need|We have sufficient food.
+suggestion|sug-:p:under;gest:r:carry;-ion:s:the act of|carrying an idea to someone|Thanks for your suggestion.
+supporter|sup-:p:under;port:r:carry;-er:s:a person who|a person who carries from below|She is a loyal supporter.
+@ex- / e- / ef-|All mean “out” or “from”. Use ef- before f. Use e- before some letters like m, v, l. Use ex- for the rest.
+exclusion|ex-:p:out;clus:r:close;-ion:s:the act of|shutting out|The exclusion upset him.
+expression|ex-:p:out;press:r:push;-ion:s:the act of|pushing feelings out|She has a happy expression.
+exploration|ex-:p:out;plor:r:cry out, search;-ation:s:the act of|searching out new places|Space exploration is exciting.
+extraction|ex-:p:out;tract:r:pull;-ion:s:the act of|pulling out|The extraction was quick.
+emotion|e-:p:out;mot:r:move;-ion:s:the state of|a feeling that moves you|Joy is an emotion.
+elevation|e-:p:out;lev:r:lift;-ation:s:the act of|lifting up|The town has a high elevation.
+emigration|e-:p:out;migr:r:move;-ation:s:the act of|moving out of a country|Emigration rose last year.
+evaporation|e-:p:out;vapor:r:steam;-ation:s:the act of|steam going out|Evaporation dries the puddles.
+effective|ef-:p:out;fect:r:do, make;-ive:s:having the quality of|doing what it should|This medicine is effective.
+efficient|ef-:p:out;fic:r:make;-ient:s:having the quality of|making good results from little|The new machine is efficient.
+@dis- / di- / dif-|All mean “apart” or “away”. Use dif- before f. Use di- before some letters like r and v. Use dis- for the rest.
+distraction|dis-:p:apart;tract:r:pull;-ion:s:the act of|pulling attention apart|Noise is a distraction.
+discovery|dis-:p:away;cover:r:hide;-ery:s:the act of|taking away the cover|It was a big discovery.
+disconnection|dis-:p:apart;nect:r:bind;-ion:s:the act of|coming apart from a link|There was a disconnection.
+dismissal|dis-:p:away;miss:r:send;-al:s:the act of|sending away|The dismissal was fair.
+direction|di-:p:apart;rect:r:straight, guide;-ion:s:the act of|guiding the way|Which direction is the station?
+division|di-:p:apart;vis:r:see, separate;-ion:s:the act of|splitting apart|Division is the opposite of multiplication.
+digression|di-:p:apart;gress:r:step;-ion:s:the act of|stepping away from the topic|That was a digression.
+different|dif-:p:apart;fer:r:carry;-ent:s:having the quality of|carried apart, not the same|She wore a different coat.
+diffusion|dif-:p:apart;fus:r:pour;-ion:s:the act of|pouring apart, spreading|Diffusion spreads the smell.
+disagreement|dis-:p:not;agree:r:think the same;-ment:s:the result of|not thinking the same|They had a disagreement.
+@ob- / oc- / of- / op-|All mean “against” or “toward”. Use oc- before c. Use of- before f. Use op- before p. Use ob- for the rest.
+objection|ob-:p:against;ject:r:throw;-ion:s:the act of|throwing against, a protest|I have an objection.
+observation|ob-:p:toward;serv:r:keep, watch;-ation:s:the act of|watching closely|Her observation was clever.
+occurrence|oc-:p:toward;curr:r:run;-ence:s:the state of|running toward, a happening|Rain is a daily occurrence.
+occupation|oc-:p:toward;cup:r:take;-ation:s:the state of|what takes your time, a job|His occupation is farming.
+offender|of-:p:against;fend:r:strike;-er:s:a person who|a person who strikes against the rules|The offender paid a fine.
+offensive|of-:p:against;fens:r:strike;-ive:s:having the quality of|striking against feelings|The joke was offensive.
+opposition|op-:p:against;pos:r:put;-ition:s:the act of|putting against|There was strong opposition.
+opponent|op-:p:against;pon:r:put;-ent:s:a person who|a person put against you|Her opponent was fast.
+@syn- / sym- / syl- / sys-|All mean “together” or “with”. They come from Greek. Use sym- before b, m or p. Use syl- before l. Use sys- before st. Use syn- for the rest.
+synthetic|syn-:p:together;thet:r:put;-ic:s:relating to|put together by people|She wore a synthetic fabric.
+synonymous|syn-:p:together;onym:r:name;-ous:s:full of|having the same meaning|Fast is synonymous with quick.
+symmetrical|sym-:p:together;metr:r:measure;-ical:s:relating to|measured the same on both sides|The wings are symmetrical.
+sympathetic|sym-:p:together;path:r:feeling;-etic:s:relating to|feeling together with someone|She was sympathetic.
+syllable|syl-:p:together;lab:r:take;-le:s:a small thing|sounds taken together|The word has three syllables.
+systematic|sys-:p:together;tem:r:stand;-atic:s:relating to|standing together in order|He is a systematic worker.
+@en- / em-|Both mean “in”, “into” or “make”. Use em- before b, m or p. Use en- for the rest.
+enlargement|en-:p:make;larg:r:wide;-ement:s:the result of|the result of making bigger|The enlargement is clear.
+enjoyment|en-:p:make;joy:r:gladness;-ment:s:the result of|being made glad|Reading is her enjoyment.
+encouragement|en-:p:make;courag:r:heart, bravery;-ement:s:the result of|giving someone heart|He needs encouragement.
+embarrassment|em-:p:in;barr:r:bar, block;-ment:s:the result of|being blocked in a hard spot|She blushed in embarrassment.
+empowerment|em-:p:make;power:r:strength;-ment:s:the result of|making strong|Education leads to empowerment.
+employment|em-:p:in;ploy:r:fold, use;-ment:s:the result of|being used in work|He found employment.
+@a- / an-|Both mean “without” or “not”. Use an- before a vowel. Use a- before a consonant.
+atypical|a-:p:without;typ:r:type;-ical:s:relating to|not typical|It was an atypical day.
+amoral|a-:p:without;mor:r:custom, morals;-al:s:relating to|without morals|The robot is amoral.
+apolitical|a-:p:without;polit:r:citizen, state;-ical:s:relating to|without interest in politics|The club is apolitical.
+anonymity|an-:p:without;onym:r:name;-ity:s:the state of|the state of having no name|She asked for anony
