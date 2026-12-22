@@ -1,0 +1,130 @@
+q.opts.map((o,i)=>`<button class="opt" role="radio" aria-checked="false" data-act="opt" data-i="${i}">${esc(o)}${(!R.test&&trOf(o))?`<small class="otr" dir="auto">${esc(trOf(o))}</small>`:""}</button>`).join("")}</div>`;
+ if(has(1)&&!R.test&&!R.bee&&(q.t==="mc"||q.t==="type"))body+=`<p style="margin:10px 0 0"><button class="btn ghost sm" data-act="hint">Hint</button></p>`;
+ if(q.speak)body+=`<p style="margin:10px 0 0"><button class="btn alt sm" data-act="hear" data-w="${esc(q.speak)}">${t("hear")}</button></p>`;
+ if(q.t==="type"){
+  if(q.strict)body+=`<div class="strict">Strict marking: one wrong letter marks the whole answer wrong.</div>`;
+  body+=`<input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">`;
+  if(q.keys)body+=`<div class="accents">${KEYS.map(k=>`<button data-act="key" data-k="${k}" aria-label="Insert ${k}">${k}</button>`).join("")}</div>`;
+  if(q.hint&&!R.test)body+=`<p class="small mute" style="margin:8px 0 0">${esc(q.hint)}</p>`;
+ }
+ if(q.t==="order")body+=`<div class="line chips" id="line"></div><div class="chips" id="bank"></div><p style="margin:10px 0 0"><button class="btn ghost sm" data-act="clearChips">${t("again")}</button></p>`;
+ if(q.t==="write")body+=`<textarea id="ans" rows="3" aria-label="Your sentence" placeholder="Type your sentence here"></textarea><p class="small mute" style="margin:8px 0 0">Needs a capital letter, an end mark (. ? !), at least ${q.min} words, and the word “${esc(q.w)}”.</p>`;
+ app.innerHTML=`<div class="card"><div class="qhead"><b>${SECTIONS[R.sec]} · ${lvName(R.L)}</b>${(R.test||R.bee)?`<span class="timer" id="timer" ${R.test&&!S.set.showTimer?"hidden":""} aria-label="Time left">${R.bee?S.set.beeSec+"s":S.set.testMin+":00"}</span>`:`<span class="mute small">${t("question",{a:R.i+1,b:R.qs.length})}</span>`}</div>
+ <div class="bar"><i style="width:${R.i/R.qs.length*100}%"></i></div>${(R.test||R.bee)?`<p class="small mute" style="margin:-8px 0 12px">${t("question",{a:R.i+1,b:R.qs.length})}</p>`:""}
+ ${body}<div id="fb" aria-live="polite"></div><p style="margin:18px 0 0" class="row"><button class="btn" id="mainBtn" data-act="check">${R.test?(R.i===R.qs.length-1?t("finish"):t("next")):t("check")}</button><button class="btn ghost" data-act="quit">${t("leave")}</button></p></div>`;
+ if(q.t==="order")drawChips();
+ const inp=$("#ans");if(inp&&q.t==="type"){inp.focus();inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()})}
+ if(S.set.auto&&q.speak)setTimeout(()=>speak(q.speak),250);
+ if(R.test)tick();
+ if(R.bee){R.tEnd=Date.now()+S.set.beeSec*1000;stopTimer();R.timer=setInterval(tick,250);tick()}
+}
+function drawChips(){
+ const q=R.qs[R.i],pl=R.cur.placed;
+ $("#line").innerHTML=pl.map((idx,n)=>`<button class="chip2" data-act="unchip" data-n="${n}">${esc(q.words[idx])}</button>`).join("");
+ $("#bank").innerHTML=q.words.map((w,i)=>pl.includes(i)?"":`<button class="chip2" data-act="chip" data-i="${i}">${esc(w)}</button>`).join("");
+}
+function writeRules(q,t){const w=t.trim().split(/\s+/).filter(Boolean);return[
+ [/^[A-Z]/.test(t.trim()),"Starts with a capital letter"],
+ [/[.!?]$/.test(t.trim()),"Ends with . ? or !"],
+ [w.length>=q.min,`At least ${q.min} words (you wrote ${w.length})`],
+ [new RegExp("\\b"+q.w+"\\b","i").test(t),`Uses the word “${q.w}”`]]}
+function userAnswer(q){
+ if(q.t==="mc")return R.cur.sel;
+ if(q.t==="order")return R.cur.placed.length?R.cur.placed.map(i=>q.words[i]).join(" "):"";
+ const el=$("#ans");return el?el.value:"";
+}
+function showFB(html,ok){$("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${html}</div>`}
+function check(){
+ if(R.checked)return;
+ const q=R.qs[R.i],u=userAnswer(q);
+ if(!R.test&&!R.bee&&(u==null||String(u).trim()==="")){showFB("Answer the question first.",false);return}
+ let ok=false;
+ if(q.t==="mc")ok=u===q.a;
+ else if(q.t==="order")ok=u===q.ans;
+ else if(q.t==="type")ok=(S.set.caseSens&&q.strict)?u.normalize("NFC").trim()===q.ans:norm(u)===norm(q.ans);
+ else if(q.t==="write")ok=u?writeRules(q,u).every(r=>r[0]):false;
+ if(R.sec==="wrongs"){if(!R.retried){R.log.push({q,u:u||"",ok});if(ok){R.score++;fixWrong(q._wid)}}}else if(!R.retried){R.log.push({q,u:u||"",ok});if(ok)R.score++;if(!ok)logWrong(q,u);S.stats[ok?"r":"w"]++;{const ls=(S.lstats[R.L]=S.lstats[R.L]||{r:0,w:0});ls[ok?"r":"w"]++}save()}
+ if(S.set.sound&&!R.test)beep(ok);if(S.set.vib&&!R.test){try{navigator.vibrate&&navigator.vibrate(ok?25:[60,40,60])}catch(e){}}
+ if(R.test){next();return}
+ R.checked=true;if(R.bee)stopTimer();
+ if(q.t==="mc"){document.querySelectorAll(".opt").forEach(b=>{const t=q.opts[b.dataset.i];if(t===q.a)b.classList.add("ok");else if(t===u)b.classList.add("no");b.disabled=true})}
+ let fb=ok?"Correct.":"Not quite.";
+ if(!ok&&q.t==="mc")fb+=` The answer is <span class="ans">${esc(q.a)}</span>.`;
+ if(!ok&&q.t==="order")fb+=` Correct order: <span class="ans">${esc(q.ans)}</span>`;
+ if(q.t==="type"&&!ok){
+  const a=norm(q.ans),x=norm(u);let d="";for(let i=0;i<x.length;i++)d+=x[i]!==a[i]?`<span class="w">${esc(u.normalize("NFC").trim()[i])}</span>`:esc(u.normalize("NFC").trim()[i]);
+  fb+=`<br>You wrote: <span class="letters">${d||"(nothing)"}</span><br>Correct: <span class="letters ans">${esc(q.ans)}</span>`+(x.length<a.length?`<br>Your answer is missing ${a.length-x.length} letter(s).`:x.length>a.length?`<br>Your answer has ${x.length-a.length} extra letter(s).`:"");
+ }
+ if(q.t==="write")fb=(ok?"Correct. Every rule is met.":"Fix these and try the next one:")+`<div style="display:grid;gap:4px;margin-top:8px">${writeRules(q,u).map(r=>`<div class="rule ${r[0]?"ok":"no"}">${r[0]?"✓":"✗"} ${esc(r[1])}</div>`).join("")}</div>`;
+ if(q.t==="write"&&has(4))fb+=writeTips(u,q);
+ if(q.why)fb+=`<br><span class="small">${esc(q.why)}</span>`;
+ showFB(fb,ok);
+ const b=$("#mainBtn");b.textContent=R.i===R.qs.length-1?t("results"):t("next");b.dataset.act="next";
+}
+let WSEL={L:0,ids:null};
+function wrongQs(){return S.wlog.filter(x=>x.qo&&x.id&&(WSEL.ids?WSEL.ids.indexOf(x.id)>=0:(!WSEL.L||x.L===WSEL.L))).slice(0,20).map(x=>{const q=JSON.parse(JSON.stringify(x.qo));q._wid=x.id;if(q.t==="mc"&&q.opts&&!q.fixed)q.opts=shuffle(q.opts);return q})}
+function fixWrong(id){const i=S.wlog.findIndex(x=>x.id===id);if(i<0)return;const e=S.wlog.splice(i,1)[0];S.stats.w=Math.max(0,S.stats.w-1);S.stats.r++;const ls=S.lstats[e.L]=S.lstats[e.L]||{r:0,w:0};ls.w=Math.max(0,ls.w-1);ls.r++;save()}
+function logWrong(q,u){let a,lab="Correct";if(q.t==="mc")a=q.a;else if(q.t==="order"||q.t==="type")a=q.ans;else{lab="Needs";a=writeRules(q,u||"").filter(r=>!r[0]).map(r=>r[1]).join("; ")||q.w}
+ S.wlog.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),L:R.L,sec:R.sec,q:q.q,u:u||"",a:String(a),lab,qo:JSON.parse(JSON.stringify(q))});S.wlog=S.wlog.slice(0,200)}
+function next(){R.retried=false;R.i++;if(R.i>=R.qs.length)finish();else renderQ()}
+function finish(){
+ if(R.done)return;R.done=true;stopTimer();
+ while(R.log.length<R.qs.length)R.log.push({q:R.qs[R.log.length],u:"",ok:false});
+ const pct=Math.round(R.score/R.qs.length*100),P=(S.progress[R.L]=S.progress[R.L]||{});
+ const was=levelDone(R.L);if(R.sec==="stest")S.stest[R.unit]=Math.max(S.stest[R.unit]||0,pct);else if(R.sec!=="wrongs")P[R.sec]=Math.max(P[R.sec]||0,pct);save();bump();header();
+ const nowDone=levelDone(R.L),unl=nowDone&&!was?(lvIn(R.L)<3?`<p class="unl">${lvName(R.L)} complete. ${lvName(R.L+1)} is now open.</p>`:`<p class="unl">${lvName(R.L)} complete. You finished ${t(DIFF[stageOf(R.L)])}.</p>`):"";
+ const stars=pct>=90?3:pct>=70?2:pct>=40?1:0,band=pct>=90?"Advanced":pct>=70?"Proficient":pct>=50?"Basic":"Below Basic";
+ const msg=pct>=90?"Outstanding work.":pct>=70?"Well done. This one counts as passed.":pct>=40?"Good effort. Practice once more to pass at 70%.":"Review the lesson and try again.";
+ const rev=R.test?`<h3 style="margin-top:22px">Review</h3>`+R.log.map((r,i)=>`<div class="rev ${r.ok?"":"no"}"><b>${i+1}. ${esc(r.q.q)}</b><br>${r.ok?`<span style="color:var(--good)">✓ ${esc(r.q.a)}</span>`:`<span class="y">Your answer: ${esc(r.u||"(blank)")}</span><br>Correct: ${esc(r.q.a)}`}</div>`).join(""):"";
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="mute small">${SECTIONS[R.sec]} · ${lvName(R.L)}</div><div class="score">${R.score}/${R.qs.length}</div><div class="stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>${R.test?`<p><span class="band">${band}</span></p>`:""}<p>${pct}%. ${msg}</p>${unl}${R.test?`<p class="mute small">Tries left on this level: ${triesLeft(R.L)===Infinity?"unlimited":triesLeft(R.L)}</p>`:""}${R.test&&has(5)?analysis():""}
+ <p class="row" style="justify-content:center"><button class="btn" data-act="quiz" data-s="${R.sec}">${t("retry")}</button><button class="btn alt" data-act="goHome">${t("backLvl",{n:lvName(R.L)})}</button></p></div><div class="card" style="margin-top:16px;display:${R.test?"block":"none"}">${rev}</div>`;
+}
+
+/* ---------- premium ---------- */
+function sky(){
+ const el=document.querySelector(".sky");if(!el)return;
+ let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;let h="";
+ for(let i=0;i<50;i++){const c=r()<.15?"#bcd0ff":r()<.1?"#ffe9b8":"#fff";h+=`<i style="left:${(r()*100).toFixed(1)}%;top:${(r()*100).toFixed(1)}%;--s:${(1+r()*2).toFixed(1)}px;--t:${(2.5+r()*4).toFixed(1)}s;--dl:-${(r()*6).toFixed(1)}s;background:${c}"></i>`}
+ el.innerHTML=h;
+}
+function ppUrl(){let v=(PAYPAL_ME||LS.get("el.paypal","")||"").trim();if(!v)return"";if(/^https?:\/\//i.test(v))return v;v=v.replace(/^(www\.)?paypal\.me\//i,"").replace(/^\/+|\/+$/g,"");return/^[A-Za-z0-9._-]{2,40}$/.test(v)?"https://paypal.me/"+v:""}
+function payBox(own){const u=ppUrl();
+ return`<div class="card stack" style="margin-top:16px"><h3 style="margin:0">Get Premium</h3>${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Pay with PayPal</a><p class="small mute" style="margin:0">PayPal opens in a new page. After you pay, send your account name to the owner so Premium can be unlocked for you.</p>`:`<p class="small mute" style="margin:0">The payment link is not set up yet.</p>`}
+ ${own?`<label class="f" for="ppl">Owner: your PayPal.Me link or username (never your password)<input type="text" id="ppl" autocapitalize="off" placeholder="paypal.me/yourname" value="${esc(LS.get("el.paypal",""))}"></label><button class="btn ghost sm" data-act="paySave">Save link</button>`:""}</div>`}
+function vPremium(){
+ const own=isOwner();
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("back")}</button><div class="hero" style="padding-top:0"><h1><span class="dw">${t("pTitle")}</span></h1><p>${t("pSub")}</p></div>
+ ${own?`<div class="card gate"><b class="unl">${t("welcomeOwner",{n:esc(S.owner.name)})}</b></div>`:`<div class="card gate"><div><b>${t("pWait")}</b><div class="small mute">${t("pWait2")}</div></div><button class="btn" data-act="${S.owner?"ownerLoginV":"ownerSetupV"}">${t("imOwner")}</button></div>`}
+ <div class="tiers ${own?"":"locked"}">${TIERS.map((T,i)=>`<article class="tier t${i}${own&&S.tier===T.id?" act":""}" style="--tc:${T.c};--i:${i}"><div><div class="rar">Tier ${i+1} / 7</div><h3><span class="dw">${T.name}</span></h3><ul>${T.perks.map(p=>`<li>${p}</li>`).join("")}</ul>${i?`<div class="inc">+ ${TIERS[i-1].name}</div>`:""}</div><div>${own?(S.tier===T.id?`<span class="unl">✓ ${t("active")}</span>`:`<button class="btn sm" data-act="pickTier" data-id="${T.id}">${t("useTier")}</button>`):`<span class="lk">${t("locked")}</span>`}</div></article>`).join("")}</div>
+ ${payBox(own)}
+ <p class="small mute" style="margin-top:16px">Features unlock by tier and the owner picks the active tier.</p>`;
+ 
+}
+const rerender=()=>{const y=window.scrollY;vSettings();window.scrollTo(0,y)};
+function seg(k,opts){return`<div class="seg" role="group">${opts.map(([v,l])=>`<button class="${String(S.set[k])===String(v)?"on":""}" aria-pressed="${String(S.set[k])===String(v)}" data-act="set" data-k="${k}" data-v="${v}">${l}</button>`).join("")}</div>`}
+function tog(k){return`<button class="tog ${S.set[k]?"on":""}" role="switch" aria-checked="${!!S.set[k]}" data-act="tog" data-k="${k}"><i></i></button>`}
+const row=(l,h,c)=>`<div class="srow"><div><b>${l}</b>${h?`<div class="small mute">${h}</div>`:""}</div><div class="ctl">${c}</div></div>`;
+const ACCN={"en-US":"American","en-GB":"British","en-AU":"Australian","en-IN":"Indian","en-CA":"Canadian","en-IE":"Irish","en-ZA":"South African","en-NZ":"New Zealand","en-NG":"Nigerian","en-PH":"Filipino"};
+let SP=null;
+const prow=(p,ic,c,l,v)=>`<button class="prow" data-act="sp" data-p="${p}"><span class="pic" style="background:${c}">${ic}</span><span class="pl2">${l}</span><span class="pv">${esc(v||"")}</span><span class="chev" aria-hidden="true">›</span></button>`;
+const subhead=title=>`<button class="back" data-act="spBack">← ${t("settings")}</button><div class="hero" style="padding-top:0"><h1><span class="dw">${title}</span></h1></div>`;
+const LBL={dots:{off:"Off",low:"Few",normal:"Normal",many:"Many"}};
+function backupText(){return JSON.stringify({v:1,profile:S.profile,progress:S.progress,learned:S.learned,stats:S.stats,lstats:S.lstats,missed:S.missed,words:S.words,tries:S.tries,streak:S.streak,set:S.set,lang:S.lang})}
+function vSettings(){
+ if(SP===null){
+  const ln=(LANGS.find(x=>x[0]===S.lang)||LANGS[0])[1];
+  app.innerHTML=`<button class="back" data-act="goHome">← ${t("back")}</button><div class="hero" style="padding-top:0"><h1><span class="dw">${t("settings")}</span></h1></div>
+  <div class="plist">${prow("lang","A","#3b82f6",t("setLang"),ln)}${prow("voice","V","#8b5cf6","Voice and accent",ACCN[S.set.vLang]||S.set.vLang)}</div>
+  <div class="plist">${prow("look","Aa","#14b8a6","Look and text",S.set.size.toUpperCase())}${prow("dots","•","#f59e0b","Dots and motion",LBL.dots[S.set.dots])}${prow("sound","♪","#ec4899","Sound and vibration",S.set.sound?"On":"Off")}</div>
+  <div class="plist">${prow("practice","✎","#22c55e","Practice and tests",S.set.testMin+" min")}${prow("you","Me","#64748b","Your name",S.profile.name)}</div>
+  <div class="plist">${prow("data","⇅","#ef4444","Backup and reset","")}${prow("about","i","#0ea5e9","About","")}${isOwner()?`<button class="prow" data-act="seeCode"><span class="pic" style="background:#8b5cf6">&lt;/&gt;</span><span class="pl2">See the code</span><span class="pv"></span><span class="chev" aria-hidden="true">›</span></button>`:""}</div>`;
+  return}
+ let body="";
+ if(SP==="lang")body=subhead(t("setLang"))+`<div class="plist">${LANGS.map(([c,n])=>`<button class="prow" data-act="setLang" data-c="${c}" lang="${c}" aria-pressed="${S.lang===c}"><span class="pl2">${n}</span><span class="chev">${S.lang===c?"✓":""}</span></button>`).join("")}</div><p class="small mute">${t("setNote")}</p>`;
+ else if(SP==="voice"){
+  let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}
+  const langs=[...new Set(vs.map(v=>v.lang.replace("_","-")))].sort(),mine=vs.filter(v=>v.lang.replace("_","-")===S.set.vLang);
+  const vb=vs.length?`${row("Accent","Pick the English accent you want to hear.",`<select class="sel" data-sel="vLang">${langs.map(l=>`<option value="${l}" ${l===S.set.vLang?"selected":""}>${ACCN[l]||l}</option>`).join("")}</select>`)}
+   ${row("Voice","The person who says the words to you.",`<select class="sel" data-sel="voice"><option value="">Automatic</option>${mine.map(v=>`<option value="${esc(v.name)}" ${v.name===S.set.voice?"selected":""}>${esc(v.name)}</option>`).join("")}</select>`)}`:`<p class="small mute" style="margin:0">No English voices found yet. They may still be loading, or this browser has none installed.</p>`;
+  body=subhead("Voice and accent")+`<section class="setbox"><p class="small mute" style="margin:0">The voice that says each word so you can fix your accent. Tap “Hear the word” in spelling and accent.</p>${vb}
+   ${row("Speed",`<span id="v_rate">${S.set.rate.toFixed(2)}x</span>`,`<input type="range" data-range="rate" min=".5" max="1.2" 
