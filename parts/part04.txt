@@ -1,0 +1,128 @@
+mity.
+anaerobic|an-:p:without;aer:r:air;-obic:s:relating to life|living without air|Anaerobic bacteria live without oxygen.
+anarchy|an-:p:without;arch:r:ruler;-y:s:the state of|without a ruler|The town fell into anarchy.
+@anti- / ant- / contra- / contro- / counter-|All mean “against” or “opposite”. Use ant- before a vowel. They come from Greek (anti) and Latin (contra, counter).
+antibody|anti-:p:against;bod:r:body;-y:s:a thing|a protein that fights germs|The body makes an antibody.
+antisocial|anti-:p:against;soc:r:companion;-ial:s:relating to|against being with people|He felt antisocial today.
+antiseptic|anti-:p:against;sept:r:rot;-ic:s:relating to|against rot and germs|Use antiseptic on the cut.
+antarctic|ant-:p:against;arct:r:bear;-ic:s:relating to|opposite the Arctic, the bear region|The antarctic is very cold.
+contradiction|contra-:p:against;dict:r:say;-ion:s:the act of|saying against|Your story is a contradiction.
+controversial|contro-:p:against;vers:r:turn;-ial:s:relating to|turned against each other, causing argument|It was a controversial idea.
+counterproductive|counter-:p:against;product:r:make;-ive:s:having the quality of|working against the goal|Yelling is counterproductive.
+counterclockwise|counter-:p:against;clock:r:a timekeeper;-wise:s:in the direction of|against the clock hands|Turn the lid counterclockwise.
+@mis- / mal- / dys-|All mean “bad”, “wrong” or “badly”. They are different prefixes from different languages with the same meaning: mis- from English, mal- from Latin, dys- from Greek.
+misunderstanding|mis-:p:wrong;understand:r:grasp the meaning;-ing:s:the act of|grasping wrongly|It was a misunderstanding.
+misbehavior|mis-:p:badly;behave:r:act;-ior:s:the act of|acting badly|His misbehavior upset the class.
+misleading|mis-:p:wrong;lead:r:guide;-ing:s:having the quality of|guiding wrongly|The ad was misleading.
+malnutrition|mal-:p:bad;nutri:r:feed;-tion:s:the state of|bad feeding|Malnutrition harms children.
+malformation|mal-:p:bad;form:r:shape;-ation:s:the result of|a bad shape|The malformation was rare.
+malevolence|mal-:p:bad;vol:r:wish;-ence:s:the state of|wishing bad things|He spoke with malevolence.
+dysfunctional|dys-:p:bad;function:r:work;-al:s:relating to|not working well|The system was dysfunctional.
+dystopia|dys-:p:bad;top:r:place;-ia:s:a thing|a bad place|The novel describes a dystopia.
+@under- / sub- / hypo- / infra-|All mean “under” or “below”. They come from English (under), Latin (sub, infra) and Greek (hypo).
+underestimate|under-:p:below;estim:r:value;-ate:s:to make|to value too low|Do not underestimate her.
+undergraduate|under-:p:below;gradu:r:step, degree;-ate:s:a person who has|a student below a degree|The undergraduate studied hard.
+hypothetical|hypo-:p:under;thet:r:put;-ical:s:relating to|put under as a base, imagined|It is a hypothetical question.
+hypodermic|hypo-:p:under;derm:r:skin;-ic:s:relating to|under the skin|The nurse held a hypodermic needle.
+infrastructure|infra-:p:below;struct:r:build;-ure:s:the result of|what is built below, the basic systems|The city repaired its infrastructure.
+underlying|under-:p:below;lie:r:rest;-ing:s:the act of|resting below|The underlying cause was stress.
+@Education words: school life|Words you use at school. Each one has a prefix, a root and a suffix. Notice the prefix and how it changes the meaning.
+education|e-:p:out;duc:r:lead;-ation:s:the act of|leading a person out of not knowing|Education opens many doors.
+educator|e-:p:out;duc:r:lead;-ator:s:a person who|a person who leads others to learn|The educator loves her work.
+instruction|in-:p:into;struct:r:build;-ion:s:the act of|building knowledge into someone|Follow the instruction on the page.
+instructor|in-:p:into;struct:r:build;-or:s:a person who|a person who builds skills in others|The instructor showed us how.
+introduction|intro-:p:into;duct:r:lead;-ion:s:the act of|leading into a subject|Read the introduction first.
+conclusion|con-:p:together;clus:r:close;-ion:s:the act of|closing all the ideas together|Write a short conclusion.
+examination|ex-:p:out;amin:r:weigh, test;-ation:s:the act of|testing what you know|The examination starts at nine.
+explanation|ex-:p:out;plan:r:flat, clear;-ation:s:the act of|making clear|The teacher gave an explanation.
+discussion|dis-:p:apart;cuss:r:shake;-ion:s:the act of|shaking an idea apart to look at it|We had a long discussion.
+correction|cor-:p:together;rect:r:straight;-ion:s:the act of|making straight|Please make a correction.
+participation|par-:p:part;ticip:r:take;-ation:s:the act of|taking a part|Participation is important in class.
+comprehension|com-:p:together;prehens:r:grasp;-ion:s:the state of|grasping the whole meaning|Reading comprehension is a skill.
+@inter- / intra- / intro-|Inter- means “between”. Intra- and intro- mean “inside” or “into”. They look like twins, but pay attention to the spelling.
+international|inter-:p:between;nation:r:country;-al:s:relating to|between countries|It is an international school.
+interaction|inter-:p:between;act:r:do;-ion:s:the act of|doing things between people|Good interaction builds trust.
+interruption|inter-:p:between;rupt:r:break;-ion:s:the act of|breaking in between|Sorry for the interruption.
+intramural|intra-:p:inside;mur:r:wall;-al:s:relating to|inside the walls of one school|She plays intramural sports.
+intravenous|intra-:p:inside;ven:r:vein;-ous:s:full of|inside a vein|The nurse gave an intravenous drip.
+introspection|intro-:p:into;spect:r:look;-ion:s:the act of|looking into your own mind|He sat in quiet introspection.
+@trans- / tra-|Both mean “across”. Tra- is a shorter form that came from older languages.
+transportation|trans-:p:across;port:r:carry;-ation:s:the act of|carrying across|Transportation is free for students.
+translation|trans-:p:across;lat:r:carry;-ion:s:the act of|carrying words across languages|Use a translation of the book.
+transformation|trans-:p:across;form:r:shape;-ation:s:the act of|changing across to a new shape|The caterpillar goes through a transformation.
+transmission|trans-:p:across;miss:r:send;-ion:s:the act of|sending across|The radio transmission was clear.
+transition|trans-:p:across;it:r:go;-ion:s:the act of|going across to a new stage|The transition was smooth.
+tradition|tra-:p:across;dit:r:give;-ion:s:the act of|giving across to the next generation|It is a family tradition.
+@pre- / ante- / anti- / fore-|All mean “before”. Pre- and ante- come from Latin. Anti- here is the old spelling of ante- and does not mean “against”. Fore- is the English one.
+precaution|pre-:p:before;caut:r:care;-ion:s:the act of|care taken before|Take a precaution before you travel.
+prediction|pre-:p:before;dict:r:say;-ion:s:the act of|saying before it happens|Her prediction came true.
+preparation|pre-:p:before;par:r:make ready;-ation:s:the act of|making ready before|Preparation helps you pass.
+predictable|pre-:p:before;dict:r:say;-able:s:able to be|able to be said before|The ending was predictable.
+antecedent|ante-:p:before;ced:r:go;-ent:s:a thing that|a thing that goes before|The antecedent of “it” is the dog.
+anticipation|anti-:p:before;cip:r:take;-ation:s:the act of|taking a feeling before it happens|She waited in anticipation.
+forecaster|fore-:p:before;cast:r:throw;-er:s:a person who|a person who throws a guess ahead|The forecaster said it will rain.
+foreseeable|fore-:p:before;see:r:look;-able:s:able to be|able to be seen before|It is a foreseeable problem.
+@post- / retro-|Both are about time or direction. Post- means “after”. Retro- means “back”.
+postponement|post-:p:after;pon:r:put;-ement:s:the result of|putting off until later|The postponement upset them.
+postgraduate|post-:p:after;gradu:r:step, degree;-ate:s:a person who has|a student after a first degree|She is a postgraduate student.
+retrospective|retro-:p:back;spect:r:look;-ive:s:having the quality of|looking back|It was a retrospective show.
+retrogression|retro-:p:back;gress:r:step;-ion:s:the act of|stepping back|There was retrogression in the team.
+@re- / red-|Both mean “again” or “back”. Use red- before a vowel or h in some Latin words.
+reaction|re-:p:back;act:r:do;-ion:s:the act of|acting back|Her reaction was fast.
+repetition|re-:p:again;pet:r:seek;-ition:s:the act of|seeking again|Repetition helps memory.
+recreation|re-:p:again;creat:r:make;-ion:s:the act of|making fresh again|We play for recreation.
+reduction|re-:p:back;duct:r:lead;-ion:s:the act of|leading back to less|There was a reduction in price.
+redirection|re-:p:again;direct:r:guide;-ion:s:the act of|guiding again|The redirection saved time.
+redemption|red-:p:back;empt:r:buy;-ion:s:the act of|buying back|He found redemption.`]];
+const SRAW=[["Sentence basics","Easy: what a sentence is and its main parts",`What is a sentence?|A sentence is a group of words that tells one complete idea. It needs someone or something, and what they do.|[The dog] [barks].;;[Birds] [fly].;;[We] [read].
+Start with a capital letter|Every sentence starts with a capital letter. The word I and names are always capital too.|[T]he sun is hot.;;[M]aria and [I] are friends.
+End with a full stop|A sentence that tells something ends with a full stop.|The bus is late[.];;I like apples[.]
+Ask with a question mark|A sentence that asks something ends with a question mark.|Where is my pen[?];;Do you like tea[?]
+Show feeling with an exclamation mark|Use an exclamation mark for a strong feeling or a loud command.|Watch out[!];;What a big dog[!]
+The subject|The subject is who or what the sentence is about. It usually comes first.|[The girl] sings.;;[My brother] runs.;;[Cats] sleep.
+The verb|The verb is the action word. It tells what the subject does.|Tom [jumps].;;The baby [laughs].;;We [eat] lunch.
+Subject plus verb|The shortest sentence is a subject followed by a verb.|[Birds] [sing].;;[She] [writes].
+Say where|Add a place at the end to say where it happens.|The cat sleeps [on the bed].;;We play [in the park].
+Say when|Add a time word or phrase to say when it happens.|I eat breakfast [in the morning].;;She reads [every night].
+Say how|A word that tells how something is done usually goes at the end.|He walks [slowly].;;She sings [loudly].
+Describing words|A describing word (adjective) goes before the noun it describes.|I have a [red] ball.;;The [tall] man smiled.
+One or many|Add -s to a noun to talk about more than one. The verb can change too.|One [cat] sleeps.;;Two [cats] sleep.
+He, she and it|Use he for a boy or man, she for a girl or woman and it for a thing or animal.|[He] plays football.;;[She] likes music.;;[It] is a nice day.
+I, we, you and they|Use I for yourself, we for you and others, you for the listener and they for other people.|[We] go to school.;;[They] eat lunch.;;[You] are kind.
+Am, is and are|Use am with I, is with one person or thing, and are with more than one.|I [am] happy.;;He [is] tall.;;They [are] late.
+Can|Can shows what you are able to do. The verb after it does not change.|I [can] swim.;;She [can] play the piano.
+Saying no with not|Put not after am, is, are or can to say no.|He is [not] at home.;;I [cannot] see it.
+A or an|Use an before a vowel sound and a before the other sounds.|I see [an] apple.;;She has [a] pen.
+This and that|Use this for something near you and that for something far away.|[This] book is mine.;;[That] bird is far away.
+There is and there are|Use there is for one thing and there are for more than one.|[There is] a cat on the roof.;;[There are] two books on the desk.
+Like and want|After like or want you can put a thing, or to and a verb.|I [like] pizza.;;I [want] to play.
+Join with and|Use and to join two things or two ideas.|I have a pen [and] a book.;;She sings [and] he dances.
+Questions with do and does|Start a question with do or does. The main verb stays simple.|[Do] you like fish?;;[Does] she play tennis?
+Word order|Remember the order: who, does what, then where or when.|[My sister] [reads] [in the library].;;[We] [play] [after school].`],["Joining and growing","Medium: longer sentences and more tenses",`Join with and|And joins two ideas that go together.|I opened the window [and] the room felt fresh.;;She likes tea [and] he likes juice.
+Contrast with but|But joins two ideas that are different from each other.|I wanted to go out, [but] it was raining.;;He is small, [but] he is strong.
+Choose with or|Or shows a choice between two things.|Would you like tea [or] coffee?;;We can walk [or] take the bus.
+Result with so|So shows a result. The first idea causes the second.|It was cold, [so] I wore a coat.;;She was tired, [so] she went to bed.
+Reason with because|Because gives the reason. It can come in the middle of the sentence.|We stayed home [because] it was raining.;;He smiled [because] he won.
+Commas in a list|Put commas between three or more things. Put and before the last one.|I bought apples[,] bananas[,] and grapes.;;She packed a hat[,] a coat[,] and boots.
+Comma after an opener|When a sentence starts with a time or place, put a comma after it.|After lunch[,] we played outside.;;In the garden[,] the roses were red.
+Order words|First, next, then and finally show the order of events.|[First,] we mixed the flour and eggs.;;[Finally,] we ate the cake.
+Past tense with -ed|Add -ed to most verbs to talk about the past.|We [walked] to the shop.;;She [painted] the fence.
+Irregular past|Some verbs change completely in the past. You must learn them.|I [went] to school yesterday.;;He [ate] all the rice.
+Future with will|Use will and a simple verb to talk about the future.|It [will] rain tomorrow.;;I [will] call you tonight.
+Going to|Use going to for a plan you have already made.|We are [going to] visit my aunt.;;She is [going to] learn French.
+Happening now|Use am, is or are and a verb with -ing for something happening now.|The children [are playing] outside.;;I [am reading] a book.
+Question words|Who asks about a person, what about a thing, where about a place.|[Who] is your teacher?;;[What] did you eat?;;[Where] do you live?
+When and why|When asks about time and why asks about the reason.|[When] does the film start?;;[Why] are you sad?
+How questions|How asks about the way something is done. How many asks about a number.|[How] do you spell it?;;[How many] books do you have?
+Whose and apostrophe s|Add 's to a name to show that something belongs to that person.|This is [Sara's] bag.;;The [dog's] bowl is empty.
+How often|Words like always, usually and never go before the main verb.|I [always] brush my teeth.;;She [never] eats fish.
+Words for place|In, on, under and next to tell where something is.|The ball is [under] the table.;;The shop is [next to] the bank.
+Words for time|At is for clock times, on is for days and in is for months and years.|The class starts [at] nine.;;We meet [on] Monday.;;My birthday is [in] July.
+Comparing two things|Add -er or use more to compare two things. Then use than.|My bag is [heavier than] yours.;;This test is [more difficult than] the last one.
+The best of all|Add -est or use most to say something is the top of a group.|She is the [tallest] girl in class.;;This is the [most interesting] book.
+Questions in the past|Use did and the simple verb to ask about the past.|[Did] you finish your homework?;;Where [did] she go?
+Have and has|Use has with he, she and it. Use have with the others.|She [has] a new phone.;;We [have] two cats.
+Giving a command|A command starts with the verb. Add please to be polite.|[Open] the door[,] please.;;[Sit] down.`],["Complex sentences","Hard: joining ideas and adding detail",`Although|Although shows two ideas that seem opposite. Put a comma if it starts the sentence.|[Although] it was cold, we went swimming.;;He passed the test [although] he did not study much.
+While|While shows two things happening at the same time.|I did my homework [while] my sister cooked.;;[While] it rained, we played cards.
+When, before and after|These words join an idea about time to a main idea.|[When] the bell rang, the students left.;;She washed her hands [before] she ate.
+If, the real condition|If shows what ha
