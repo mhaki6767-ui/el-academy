@@ -1,0 +1,61 @@
+s with “"+q.ans[0]+"” and has "+q.ans.length+" letters.",true)}},
+ saveWords(){S.words=parseWords();save();toast(S.words.length+" words saved")},
+ practiceWords(){H.saveWords();if(!S.words.length){toast("Add at least one word first.");return}H.quiz({dataset:{s:"mywords"}})},
+ copyReport(){try{navigator.clipboard.writeText(reportText()).then(()=>toast("Copied")).catch(()=>toast("Select the text and copy it."))}catch(e){toast("Select the text and copy it.")}},
+ resetTries(){S.tries[S.profile.level]=0;save();go(vTestIntro)},
+ opt(el){if(R.checked)return;R.cur.sel=R.qs[R.i].opts[el.dataset.i];document.querySelectorAll(".opt").forEach(b=>{const on=b===el;b.classList.toggle("sel",on);b.setAttribute("aria-checked",on)})},
+ chip(el){if(R.checked)return;R.cur.placed.push(+el.dataset.i);drawChips()},
+ unchip(el){if(R.checked)return;R.cur.placed.splice(+el.dataset.n,1);drawChips()},
+ clearChips(){if(R.checked){R.retried=true;renderQ();return}R.cur.placed=[];drawChips()},
+ key(el){const i=$("#ans");if(!i)return;const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+el.dataset.k+i.value.slice(i.selectionEnd??s);i.focus();i.setSelectionRange(s+1,s+1)},
+ hear(el){speak(el.dataset.w)},
+ sentUnits(){go(vSentUnits)},sTests(){go(vSTests)},sReview(){go(vSReview)},
+ mReview(){MRV.flip=false;go(vMReview)},mParts(){go(vMParts)},mWords(){go(vMWords)},
+ mrFlip(){MRV.flip=!MRV.flip;vMReview()},mrMove(el){const n=partList(true).length||1;MRV.i=(MRV.i+ +el.dataset.d+n)%n;MRV.flip=false;vMReview()},
+ mpk(el){MPF.k=el.dataset.k;vMParts()},
+ bCards(){go(vBasics)},bReview(){go(vBReview)},aReview(){go(vAReview)},
+ tTest(){go(vTestIntro)},tMist(){go(vTMist)},tReport(){go(vReport)},tProg(){go(vDash)},
+ accentHome(){AC={i:0,res:null,busy:false};go(vAccent,"say")},
+ accTab(el){AC.res=null;AC.busy=false;go(vAccent,el.dataset.t)},
+ accsp(){go(vHub,"accsp")},
+ accMove(el){const n=PW[stageOf(S.profile.level||1)].length;AC.i=(AC.i+ +el.dataset.d+n)%n;AC.res=null;AC.busy=false;vAccent("say")},
+ accSay(){if(!AC.busy)accSay()},
+ accSelf(el){const st=stageOf(S.profile.level||1),w=PW[st][AC.i];if(el.dataset.ok==="1"){accRate(true,w[0]);AC.res={ok:true,html:"Nice. Keep practicing the sound."}}else AC.res={ok:false,html:esc(ATIP[w[1]])};vAccent("say")},
+ accGame(){accGame()},
+ accPick(el){const g=AG,q=g.qs[g.i];if(g.done)return;g.done=true;const ok=el.dataset.w===q.ans;if(ok)g.s++;document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.w===q.ans)b.classList.add("ok");else if(b===el)b.classList.add("no")});
+  $("#fb").innerHTML=`<div class="note">${ok?"Correct.":"Not quite."} You heard “${esc(q.ans)}”. Sound: ${ATN[q.k]}.</div><p style="margin:12px 0 0"><button class="btn" data-act="accNext">Next</button></p>`},
+ accNext(){AG.i++;AG.done=false;vAccGame()},
+ check,next,
+ quit(){if(!S.set.confirmLeave){H.leave();return}modal(`<h3>Leave this round?</h3><p style="margin:0">Your answers for this round will not be saved.</p><div class="row"><button class="btn" data-act="leave">Leave</button><button class="btn ghost" data-act="closeModal">Keep going</button></div>`)},
+ leave(){H.closeModal();go(vHome)},
+ premium(){go(vPremium)},
+ settings(){SP=null;go(vSettings)},
+ sp(el){SP=el.dataset.p;vSettings();window.scrollTo(0,0)},
+ spBack(){SP=null;vSettings();window.scrollTo(0,0)},
+ copyBackup(){try{navigator.clipboard.writeText(backupText()).then(()=>toast("Copied")).catch(()=>{$("#bk").select();toast("Select and copy the text")})}catch(e){toast("Select and copy the text")}},
+ restore(){try{const d=JSON.parse($("#rs").value);if(!d||typeof d!=="object")throw 0;const O=["progress","learned","stats","lstats","tries","streak"];O.forEach(k=>{if(d[k]&&typeof d[k]==="object")S[k]=d[k]});if(Array.isArray(d.missed))S.missed=d.missed;if(Array.isArray(d.words))S.words=d.words;if(d.set&&typeof d.set==="object")S.set=Object.assign({},DEFAULTS,d.set);if(d.profile&&typeof d.profile==="object"){if(!isOwner())S.profile.name=String(d.profile.name||S.profile.name);S.profile.level=Number(d.profile.level)||S.profile.level}if(d.lang&&I18N[d.lang]){S.lang=d.lang;LS.set("el.lang",S.lang)}save();applyLang();applySettings();header();toast("Restored");rerender()}catch(e){toast("That backup could not be read.")}},
+ setLang(el){const v=$("#nm")?$("#nm").value:"";S.lang=el.dataset.c;LS.set("el.lang",S.lang);applyLang();header();if(CUR)CUR[0](...CUR[1]);if(v&&$("#nm"))$("#nm").value=v},
+ pickTier(el){if(!isOwner())return;S.tier=el.dataset.id;LS.set("el.tier",S.tier);header();vPremium();toast(t("tierActive",{t:TIERS.find(x=>x.id===S.tier).name}))}
+};
+document.addEventListener("click",e=>{if(OM&&!e.target.closest(".ownerbox")){OM=false;header()}const el=e.target.closest("[data-act]");if(!el)return;if(el.classList.contains("ov")&&e.target!==el)return;const f=H[el.dataset.act];if(f)f(el)});
+document.addEventListener("input",e=>{const r=e.target.dataset&&e.target.dataset.range;if(!r)return;S.set[r]=parseFloat(e.target.value);save();const l=$("#v_"+r);if(l)l.textContent=r==="rate"?S.set.rate.toFixed(2)+"x":S.set.pitch.toFixed(1)});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.sel;if(!k)return;S.set[k]=e.target.value;if(k==="vLang")S.set.voice="";save();rerender()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="nm"||e.target.id==="pw"))H.start();if((e.key==="Enter"||e.key===" ")&&e.target.id==="fc"){e.preventDefault();e.target.classList.toggle("flipped")}if(e.key==="Enter"&&e.target.id==="lp")H.ownerLogin();if(e.key==="Escape")H.closeModal()});
+
+/* ---------- background dots and word rings ---------- */
+(function(){try{const cv=$("#bg"),ctx=cv.getContext("2d"),mq=matchMedia("(prefers-reduced-motion: reduce)").matches,K={off:0,low:.35,normal:1,many:2};let w,h,st=[],raf=0;
+ const calm=()=>mq||S.set.motion==="reduced";
+ function size(){const d=Math.min(devicePixelRatio||1,2),k=K[S.set.dots]??1;w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);const n=Math.min(300,Math.round(w*h/9000*k));st=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.2,p:Math.random()*6.28,v:.3+Math.random()*1.1,c:Math.random()<.2?"160,190,255":"255,255,255"}));cv.style.display=k?"block":"none"}
+ function draw(t){cancelAnimationFrame(raf);ctx.clearRect(0,0,w,h);for(const s of st){const a=calm()?.5:.15+.6*(.5+.5*Math.sin(t/1000*s.v+s.p));ctx.fillStyle="rgba("+s.c+","+a+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()}if(!calm()&&st.length)raf=requestAnimationFrame(draw)}
+ window.reDots=()=>{size();draw(0)};window.reDots();addEventListener("resize",()=>window.reDots())}catch(e){}
+ try{const ns="http://www.w3.org/2000/svg",add=()=>document.querySelectorAll(".dw:not([data-d])").forEach(el=>{el.dataset.d=1;const sv=document.createElementNS(ns,"svg"),r=document.createElementNS(ns,"rect");sv.setAttribute("class","ring");sv.setAttribute("aria-hidden","true");sv.appendChild(r);el.appendChild(sv);const fit=()=>{const w=el.offsetWidth,h=el.offsetHeight;sv.setAttribute("width",w);sv.setAttribute("height",h);r.setAttribute("x",1.5);r.setAttribute("y",1.5);r.setAttribute("width",Math.max(0,w-3));r.setAttribute("height",Math.max(0,h-3));r.setAttribute("rx",(h-3)/2);r.setAttribute("ry",(h-3)/2)};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(el);else addEventListener("resize",fit)});new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+
+/* ---------- boot ---------- */
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(CUR&&CUR[0]===vSettings)rerender()}}catch(e){}
+applyLang();
+applySettings();
+header();
+if(S.user&&S.profile.name)vReception();else vWelcome();
+</script>
+</body>
+</html>
