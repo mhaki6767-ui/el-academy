@@ -1,0 +1,160 @@
+with simple prefixes, roots and suffixes",`unhappy|un-:p:not;happy:r:glad|not glad|She felt unhappy when it rained.
+replay|re-:p:again;play:r:take part in a game or music|play again|Let us replay the song.
+careful|care:r:close attention;-ful:s:full of|full of care|Be careful on the stairs.
+teacher|teach:r:show how to do something;-er:s:a person who|a person who teaches|My teacher is kind.
+disagree|dis-:p:not, the opposite;agree:r:think the same|not think the same|I disagree with that idea.
+quickly|quick:r:fast;-ly:s:in this way|in a fast way|He ran quickly home.
+preview|pre-:p:before;view:r:see|see before|We watched the movie preview.
+helpless|help:r:give aid;-less:s:without|without help|The kitten was helpless.
+misspell|mis-:p:wrong;spell:r:say the letters of a word|spell wrongly|Please do not misspell my name.
+kindness|kind:r:nice and caring;-ness:s:state of being|the state of being kind|Kindness helps us make friends.
+rewrite|re-:p:again;write:r:put words on paper|write again|I will rewrite my story.
+painter|paint:r:put color on something;-er:s:a person who|a person who paints|The painter used blue.
+unlock|un-:p:undo, reverse;lock:r:close with a key|open a lock|Can you unlock the door?
+hopeful|hope:r:wish for something good;-ful:s:full of|full of hope|We are hopeful about the test.
+overeat|over-:p:too much;eat:r:take in food|eat too much|Do not overeat at the party.
+player|play:r:take part in a game;-er:s:a person who|a person who plays|She is a great player.
+unfair|un-:p:not;fair:r:just and equal|not just|It is unfair to cheat.
+sunny|sun:r:the star that gives us light;-y:s:full of|full of sun|It is a sunny day.
+colorless|color:r:red, blue, green and so on;-less:s:without|without color|The water is colorless.
+slowly|slow:r:not fast;-ly:s:in this way|in a slow way|The turtle walked slowly.
+preschool|pre-:p:before;school:r:a place to learn|before school age|My brother goes to preschool.
+darkness|dark:r:without light;-ness:s:state of being|the state of being dark|I am not afraid of darkness.
+nonstop|non-:p:not;stop:r:end a movement|without stopping|The rain fell nonstop.
+joyful|joy:r:great happiness;-ful:s:full of|full of joy|It was a joyful party.
+outside|out-:p:away from the inside;side:r:an edge or part|the outer part|The children play outside.
+fearless|fear:r:the feeling of being afraid;-less:s:without|without fear|The fearless boy climbed the tree.
+redo|re-:p:again;do:r:carry out|do again|I must redo my homework.
+singer|sing:r:make music with your voice;-er:s:a person who|a person who sings|The singer smiled.
+impossible|im-:p:not;possible:r:able to happen|not able to happen|It is impossible to fly without wings.
+sadness|sad:r:unhappy;-ness:s:state of being|the state of being sad|I saw sadness in her eyes.
+childhood|child:r:a young person;-hood:s:time of life|the time of being a child|He loved his childhood.
+friendship|friend:r:a person you like;-ship:s:the bond between|the bond between friends|Their friendship is strong.
+mistake|mis-:p:wrongly;take:r:get or understand|something taken or done wrongly|Everyone can make a mistake.
+useful|use:r:do something with a tool or idea;-ful:s:full of|full of use|A map is useful on a trip.
+reread|re-:p:again;read:r:look at and understand words|read again|Please reread the page.
+thankful|thank:r:say you are grateful;-ful:s:full of|full of thanks|I am thankful for my family.
+weekly|week:r:seven days;-ly:s:every|every week|We have a weekly test.
+submarine|sub-:p:under;marine:r:of the sea|under the sea|The submarine dived deep.
+unkind|un-:p:not;kind:r:nice and caring|not nice|It is unkind to laugh at people.
+cloudy|cloud:r:a white or gray mass in the sky;-y:s:full of|full of clouds|It is cloudy today.`],["Building bigger words","Latin and Greek roots joined with prefixes and suffixes",`transport|trans-:p:across;port:r:carry|carry across|Buses transport students.
+export|ex-:p:out;port:r:carry|carry out of a country|Brazil will export coffee.
+import|im-:p:in;port:r:carry|carry into a country|We import oranges.
+reporter|re-:p:back;port:r:carry;-er:s:a person who|a person who carries news back|The reporter told the story.
+portable|port:r:carry;-able:s:able to be|able to be carried|I have a portable speaker.
+predict|pre-:p:before;dict:r:say|say before|Can you predict the weather?
+dictate|dict:r:say;-ate:s:to make or do|say aloud for someone to write|The teacher will dictate a sentence.
+audience|aud:r:hear;-ience:s:the people who|the people who hear|The audience clapped.
+audible|aud:r:hear;-ible:s:able to be|able to be heard|The sound was barely audible.
+visible|vis:r:see;-ible:s:able to be|able to be seen|The stars are visible tonight.
+vision|vis:r:see;-ion:s:the act or result of|the ability to see|She has good vision.
+television|tele-:p:far;vis:r:see;-ion:s:the act or result of|seeing from far away|We watch television.
+telephone|tele-:p:far;phone:r:sound|sound from far away|Answer the telephone.
+microphone|micro-:p:small;phone:r:sound|a tool that makes small sounds louder|He spoke into the microphone.
+biology|bio:r:life;-logy:s:the study of|the study of life|Biology is my favorite subject.
+autograph|auto-:p:self;graph:r:write|something written by yourself|She signed an autograph.
+photograph|photo-:p:light;graph:r:write or draw|a picture drawn with light|He took a photograph.
+geography|geo:r:earth;graph:r:write or draw;-y:s:a thing or study|writing about the earth|Geography teaches us about maps.
+thermometer|thermo:r:heat;meter:r:measure|a tool that measures heat|The thermometer says 20 degrees.
+inspect|in-:p:into;spect:r:look|look into|The guard will inspect the bags.
+spectator|spect:r:look;-ator:s:a person who|a person who looks on|Each spectator found a seat.
+construct|con-:p:together;struct:r:build|build together|They construct a house.
+destruction|de-:p:down, undo;struct:r:build;-ion:s:the act of|the act of tearing down|The storm caused destruction.
+structure|struct:r:build;-ure:s:the result of|something that is built|The structure is very tall.
+interrupt|inter-:p:between;rupt:r:break|break in between|Please do not interrupt me.
+erupt|e-:p:out;rupt:r:break|break out|The volcano may erupt.
+transform|trans-:p:across, change;form:r:shape|change the shape|Heat can transform ice into water.
+reform|re-:p:again;form:r:shape|shape again, improve|They will reform the rules.
+inform|in-:p:into;form:r:shape|give knowledge to someone, tell|Please inform me of the plan.
+include|in-:p:in;clude:r:close|take in|Please include me.
+exclude|ex-:p:out;clude:r:close|shut out|Do not exclude anyone.
+react|re-:p:back;act:r:do|do something back|How did you react?
+action|act:r:do;-ion:s:the act of|something that is done|Take action now.
+active|act:r:do;-ive:s:having the quality of|doing things|She is an active child.
+creative|create:r:make something new;-ive:s:having the quality of|good at making new things|He has a creative mind.
+invisible|in-:p:not;vis:r:see;-ible:s:able to be|not able to be seen|Air is invisible.
+unbelievable|un-:p:not;believe:r:accept as true;-able:s:able to be|not able to be believed|The ending was unbelievable.
+reject|re-:p:back;ject:r:throw|throw back, refuse|They reject the offer.
+project|pro-:p:forward;ject:r:throw|throw forward|The machine will project the film.
+eject|e-:p:out;ject:r:throw|throw out|Press the button to eject the disc.`],["Academic words","Words you meet in school books and tests",`beneficial|bene-:p:good;fic:r:make or do;-ial:s:relating to|good for you|Sleep is beneficial for health.
+malfunction|mal-:p:bad;function:r:work|work badly|The machine will malfunction.
+benevolent|bene-:p:good;vol:r:wish;-ent:s:having the quality of|wishing good for others|A benevolent king helps the poor.
+antibiotic|anti-:p:against;bio:r:life;-tic:s:relating to|a medicine against living germs|The doctor gave an antibiotic.
+autobiography|auto-:p:self;bio:r:life;graph:r:write;-y:s:a thing|the story of your life written by yourself|She wrote an autobiography.
+biography|bio:r:life;graph:r:write;-y:s:a thing|a written story of someone's life|I read a biography of a famous scientist.
+circumference|circum-:p:around;fer:r:carry;-ence:s:the state of|the distance around a circle|Measure the circumference of the circle.
+contradict|contra-:p:against;dict:r:say|say the opposite|His words contradict his actions.
+predictable|pre-:p:before;dict:r:say;-able:s:able to be|able to be said before it happens|The ending was predictable.
+manuscript|manu:r:hand;script:r:write|written by hand|The old manuscript is in the museum.
+manufacture|manu:r:hand;fact:r:make;-ure:s:the result of|make by hand or machine|The factory will manufacture toys.
+subscribe|sub-:p:under;scrib:r:write|write your name under, sign up|I subscribe to a magazine.
+description|de-:p:down;script:r:write;-ion:s:the act of|a written picture of something|Write a description of your room.
+prescription|pre-:p:before;script:r:write;-ion:s:the act of|what a doctor writes before you take medicine|The pharmacist filled the prescription.
+inscription|in-:p:in;script:r:write;-ion:s:the act of|words written into something|The ring had an inscription.
+transmit|trans-:p:across;mit:r:send|send across|Towers transmit signals.
+permit|per-:p:through;mit:r:send|let go through, allow|Will they permit us to enter?
+submit|sub-:p:under;mit:r:send|send under someone's review|Submit your homework today.
+emit|e-:p:out;mit:r:send|send out|The lamp will emit light.
+mission|miss:r:send;-ion:s:the act of|a task someone is sent to do|Their mission was to find water.
+dismiss|dis-:p:away;miss:r:send|send away|The teacher will dismiss the class.
+convert|con-:p:together, completely;vert:r:turn|turn into something else|Convert the file to a PDF.
+reverse|re-:p:back;verse:r:turn|turn back|Reverse the car slowly.
+universe|uni-:p:one;verse:r:turn|everything turned into one whole|The universe is huge.
+diverse|di-:p:apart;verse:r:turn|turned in different directions, varied|We have a diverse team.
+aquarium|aqua:r:water;-arium:s:a place for|a place for water animals|We saw fish in the aquarium.
+aquatic|aqua:r:water;-tic:s:relating to|living in water|Whales are aquatic animals.
+territory|terr:r:earth, land;-itory:s:a place|an area of land|The wolves guard their territory.
+extraterrestrial|extra-:p:beyond;terr:r:earth;-estrial:s:relating to|from beyond the earth|The film is about an extraterrestrial visitor.
+liberate|liber:r:free;-ate:s:to make|make free|The army came to liberate the town.
+liberty|liber:r:free;-ty:s:state of|the state of being free|Liberty is precious.
+credible|cred:r:believe;-ible:s:able to be|able to be believed|She gave a credible reason.
+incredible|in-:p:not;cred:r:believe;-ible:s:able to be|too good to be believed|It was an incredible show.
+credit|cred:r:believe;-it:s:a thing|trust, or praise you earn|She deserves credit for her work.
+vocal|voc:r:voice;-al:s:relating to|relating to the voice|He is a vocal singer.
+advocate|ad-:p:toward;voc:r:voice;-ate:s:to make or do|speak toward, support|I advocate for clean parks.
+vocabulary|voc:r:word, voice;-ary:s:a collection|a set of words|Reading builds vocabulary.
+manual|manu:r:hand;-al:s:relating to|done by hand|It has a manual gearbox.
+uniform|uni-:p:one;form:r:shape|one shape, the same|Students wear a uniform.
+inaudible|in-:p:not;aud:r:hear;-ible:s:able to be|not able to be heard|His voice was inaudible.`],["Advanced words","Science and big ideas, built from Greek and Latin parts",`chronological|chron:r:time;log:r:study, word;-ical:s:relating to|in the order of time|List the events in chronological order.
+synchronize|syn-:p:together;chron:r:time;-ize:s:to make|make happen at the same time|Let us synchronize our watches.
+psychology|psych:r:mind;-ology:s:the study of|the study of the mind|Psychology explains behavior.
+telescope|tele-:p:far;scope:r:look|a tool to look far away|We watched the moon through a telescope.
+microscope|micro-:p:small;scope:r:look|a tool to look at small things|Use a microscope to see cells.
+periscope|peri-:p:around;scope:r:look|a tool to look around|The submarine raised its periscope.
+hypothermia|hypo-:p:under;therm:r:heat;-ia:s:a condition|a condition of too little body heat|The hiker had hypothermia.
+hyperactive|hyper-:p:over, too much;act:r:do;-ive:s:having the quality of|too active|The puppy is hyperactive.
+hypertension|hyper-:p:over;tens:r:stretch;-ion:s:state of|too much pressure in the blood|He takes medicine for hypertension.
+ultrasound|ultra-:p:beyond;sound:r:what we hear|sound beyond what we can hear|The doctor used an ultrasound.
+intravenous|intra-:p:within;ven:r:vein;-ous:s:full of|within a vein|The patient received intravenous fluids.
+omnivore|omni-:p:all;vor:r:eat|an animal that eats all things|A bear is an omnivore.
+carnivore|carn:r:meat;vor:r:eat|an animal that eats meat|A lion is a carnivore.
+herbivore|herb:r:plant;vor:r:eat|an animal that eats plants|A cow is a herbivore.
+unify|uni-:p:one;-ify:s:to make|make into one|The new leader will unify the country.
+simplify|simpl:r:easy;-ify:s:to make|make easy|Please simplify the rules.
+purify|pur:r:clean;-ify:s:to make|make clean|Filters purify the water.
+classify|class:r:a group;-ify:s:to make|put into groups|Classify the animals by size.
+ambidextrous|ambi-:p:both;dextr:r:right hand;-ous:s:full of|able to use both hands well|An ambidextrous player can throw with either hand.
+ambiguous|ambi-:p:both;ag:r:drive, lead;-uous:s:full of|leading two ways, unclear|The sign was ambiguous.
+circumstance|circum-:p:around;stance:r:stand|what stands around an event|Under no circumstance should you run.
+circumnavigate|circum-:p:around;navig:r:sail;-ate:s:to make|sail around|He wants to circumnavigate the globe.
+perimeter|peri-:p:around;meter:r:measure|the measure around a shape|Find the perimeter of the square.
+monotone|mono-:p:one;tone:r:sound|one sound only|He read in a monotone.
+monologue|mono-:p:one;logue:r:speech|a speech by one person|The actor gave a long monologue.
+polygon|poly-:p:many;gon:r:angle|a shape with many angles|A hexagon is a polygon.
+polyglot|poly-:p:many;glot:r:tongue, language|a person who knows many languages|She is a polyglot.
+bilingual|bi-:p:two;lingu:r:language;-al:s:relating to|using two languages|My cousin is bilingual.
+trilogy|tri-:p:three;-logy:s:a set of works|a set of three works|I read the whole trilogy.
+triangle|tri-:p:three;angle:r:corner|a shape with three corners|Draw a triangle.
+bicycle|bi-:p:two;cycl:r:circle, wheel;-e:s:a thing|a vehicle with two wheels|I ride a bicycle.
+recycle|re-:p:again;cycle:r:circle, round|use again|Please recycle the bottles.
+astronaut|astro-:p:star;naut:r:sailor|a star sailor|The astronaut floated in space.
+astronomy|astro-:p:star;nomy:r:law, study|the study of stars|Astronomy is about space.
+dehydrate|de-:p:remove;hydr:r:water;-ate:s:to make|remove water|Salt can dehydrate you.
+symphony|sym-:p:together;phon:r:sound;-y:s:a thing|sounds together, a long piece of music|The orchestra played a symphony.
+phonetics|phon:r:sound;-etics:s:the study of|the study of speech sounds|Phonetics explains how sounds are made.
+photosynthesis|photo-:p:light;syn-:p:together;thesis:r:putting|making food by putting together with light|Plants use photosynthesis.
+autonomy|auto-:p:self;nomy:r:law|the power to govern yourself|The region wants autonomy.
+hydroelectric|hydro-:p:water;electric:r:power made from charge|power made from water|The dam makes hydroelectric power.`],["Expert words","Rare and hard words with several word parts",`incomprehensible|in-:p:not;com-:p:together;prehend:r:seize, grasp;-ible:s:able to be|not able to be grasped|The code was incomprehensible.
+indispensable|in-:p:not;dis-:p:away;pens:r:weigh, hang;-able:s:able to be|not able to be done without|Water is indispensable to life.
+irreversible|ir-:p:not;re-:p:back;vers:r:turn;-ible:s:able to be|not able to be turned back|The damage was irreversible.
+unpredictability|un-:p:not;pre-:p:before;dict:r:say;-ability:s:the quality of being able|the quality of not being foreseeable|The unpredictability of storms worries sailors.
