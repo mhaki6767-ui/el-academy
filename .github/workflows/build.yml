@@ -1,0 +1,66 @@
+name: Build site
+
+on:
+  push:
+    paths:
+      - 'parts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.assemble.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: assemble
+        name: Assemble index.html
+        run: |
+          set -e
+          n=$(ls parts/part*.txt 2>/dev/null | wc -l)
+          if [ "$n" -eq 15 ]; then
+            cat parts/part00.txt parts/part01.txt parts/part02.txt parts/part03.txt parts/part04.txt parts/part05.txt parts/part06.txt parts/part07.txt parts/part08.txt parts/part09.txt parts/part10.txt parts/part11.txt parts/part12.txt parts/part13.txt parts/part14.txt > index.html
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            if ! git diff --cached --quiet; then
+              git commit -m "Build index.html from source parts"
+              git push
+            fi
+          else
+            echo "only $n parts; skipping"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.assemble.outputs.ready == 'true'
+        name: Prepare site folder
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+      - if: steps.assemble.outputs.ready == 'true'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - if: steps.assemble.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
