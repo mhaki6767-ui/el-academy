@@ -1,0 +1,92 @@
+|I18N.en)[k]??I18N.en[k]??k;if(v)for(const x in v)s=s.replace("{"+x+"}",v[x]);return s};
+function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr"}
+const langChips=()=>`<div class="langs">${LANGS.map(([c,n])=>`<button class="lg ${S.lang===c?"on":""}" data-act="setLang" data-c="${c}" lang="${c}" aria-pressed="${S.lang===c}">${n}</button>`).join("")}</div>`;
+let CUR=null;
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
+let R=null;
+const app=$("#app");
+function stopTimer(){if(R&&R.timer){clearInterval(R.timer);R.timer=null}}
+let OM=false;
+const GEAR='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+const COLS=["#7b97ff","#5fd4a0","#b794ff","#ffa45c","#ff7fb0","#4cc9f0","#f6c453"];
+const aid=x=>String(x).trim().replace(/\s+/g," ").toLowerCase();
+const colOf=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))>>>0;return COLS[h%COLS.length]};
+const avatar=(name,id,gold,big)=>`<span class="av ${gold?"gold":""} ${big?"big":""}" style="--ac:${colOf(id)}" aria-hidden="true">${esc(([...String(name).trim()][0]||"?").toUpperCase())}</span>`;
+const accInfo=()=>(S.profile.level?lvName(S.profile.level):"New learner")+" · "+S.stats.r+" right";
+function header(){
+ const T=TIERS.find(x=>x.id===S.tier)||TIERS[6];
+ const left=isOwner()?`<div class="ownerbox"><button class="obtn" data-act="ownerMenu" aria-expanded="${OM}">${t("owner")} ▾</button>${OM?`<div class="omenu"><b>${esc(S.profile.name)}</b><span class="chip tierchip" style="--tc:${T.c}">${T.name}</span>${has(0)&&S.streak.n?`<span class="small mute">Streak ${S.streak.n} day(s)</span>`:""}<button class="btn ghost sm" data-act="ownerPanel">${t("ownerTools")}</button></div>`:""}</div>`:`<span></span>`;
+ const mid=(S.user&&S.profile.name)?`<button class="accchip" data-act="acc" aria-label="Account: ${esc(S.profile.name)}">${avatar(S.profile.name,S.user,isOwner())}<span class="an"><b>${esc(S.profile.name)}</b><small>${esc(accInfo())}</small></span></button>`:`<span></span>`;
+ $("#top").innerHTML=left+mid+`<span class="topr"><button class="iconbtn" data-act="settings" aria-label="${t("settings")}" title="${t("settings")}">${GEAR}</button></span>`;
+ $("#hdr").innerHTML=`<button class="brand" data-act="goHome" aria-label="EL Academy home"><span class="mono">EL</span><b>EL Academy</b></button>`+(S.profile.name?`<button class="btn alt sm" data-act="premium">${t("premium")}</button>`:"");
+}
+/* ---------- section bottom bars and extra screens ---------- */
+const BARS={
+ m:[["lessons","📖","Lessons",'data-act="morphUnits"'],["review","🔁","Review",'data-act="mReview"'],["parts","🧱","Parts",'data-act="mParts"'],["quiz","🎯","Quiz",'data-act="quiz" data-s="mquiz"'],["words","🔤","Words",'data-act="mWords"']],
+ s:[["lessons","📖","Lessons",'data-act="sentUnits"'],["review","🔁","Review",'data-act="sReview"'],["practice","🧩","Practice",'data-act="quiz" data-s="sent"'],["fix","✅","Fix it",'data-act="quiz" data-s="sfix"'],["tests","🏁","Unit tests",'data-act="sTests"']],
+ b:[["cards","🃏","Cards",'data-act="bCards"'],["review","🔁","Review",'data-act="bReview"'],["words","📖","Words",'data-act="quiz" data-s="words"'],["nums","🔢","Numbers",'data-act="quiz" data-s="nums"'],["write","✍️","Sentences",'data-act="quiz" data-s="write"']],
+ a:[["say","🎤","Say it",'data-act="accTab" data-t="say"'],["sounds","👂","Sounds",'data-act="accTab" data-t="sounds"'],["stress","🎵","Stress",'data-act="quiz" data-s="accent"'],["spell","✏️","Spelling",'data-act="quiz" data-s="spell"'],["review","🔁","Review",'data-act="aReview"']],
+ t:[["test","📝","Test",'data-act="tTest"'],["mist","❗","Mistakes",'data-act="tMist"'],["report","📄","Report",'data-act="tReport"'],["prog","📈","Progress",'data-act="tProg"']]};
+function secBar(sec,cur){return`<div class="bnav" role="navigation" aria-label="Section">${BARS[sec].map(x=>`<button class="${x[0]===cur?"on":""}" ${x[3]} ${x[0]===cur?'aria-current="page"':""}><span class="ic">${x[1]}</span>${x[2]}</button>`).join("")}</div>`}
+const KN={p:"Prefix",r:"Root",s:"Suffix"};
+function allWordsM(){return MU.flatMap((U,u)=>U.W.map((W,j)=>({...W,u,i:Math.floor(j/2)})))}
+function partList(learnedOnly){const seen={},out=[];MU.forEach((U,u)=>{for(let i=0;i<nL(u);i++){if(learnedOnly&&!S.learned[learnedKey(u,i)])continue;[U.W[2*i],U.W[2*i+1]].forEach(W=>W.P.forEach(x=>{const k=x.k+x.p;if(!seen[k]){seen[k]=1;out.push({p:x.p,k:x.k,m:x.m,ex:W.w})}}))}});return out}
+let MRV={i:0,flip:false},MPF={k:"all",q:""},MWQ="";
+function vMReview(){
+ const L=partList(true);if(MRV.i>=L.length)MRV.i=0;
+ if(!L.length){app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Review</h2><div class="card stack"><p style="margin:0">Review shows the word parts from lessons you marked as learned. Learn a lesson first, then come back.</p><div><button class="btn" data-act="morphUnits">Go to the lessons</button></div></div>`;$("#bnav").innerHTML=secBar("m","review");return}
+ const c=L[MRV.i];
+ app.innerHTML=`<div class="hubpad"><button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Review</h2><p class="mute small" style="margin:0 0 8px">${L.length} word parts from your learned lessons. Tap the card to see the meaning.</p>
+ <div class="fcw"><div class="fc ${MRV.flip?"flipped":""}" data-act="mrFlip" role="button" tabindex="0"><div class="fcf"><div class="fw"><span class="dw">${esc(c.p)}</span></div><small class="mute">${KN[c.k]} · tap to see the meaning</small></div><div class="fcb"><div class="fw2">${esc(c.p)}</div><div class="fm">${esc(c.m)}</div><div class="fx">Example: ${esc(c.ex)}</div></div></div></div>
+ <div class="fcnav"><button class="btn ghost sm" data-act="mrMove" data-d="-1">‹ Back</button><span class="small mute">${MRV.i+1} / ${L.length}</span><button class="btn ghost sm" data-act="mrMove" data-d="1">Next ›</button></div>
+ <p style="text-align:center"><button class="btn alt sm" data-act="quiz" data-s="mquiz">Quiz me on these</button></p></div>`;
+ $("#bnav").innerHTML=secBar("m","review")}
+function partRows(){const q=MPF.q.trim().toLowerCase();return partList(false).filter(x=>(MPF.k==="all"||x.k===MPF.k)&&(!q||x.p.toLowerCase().includes(q)||x.m.toLowerCase().includes(q))).sort((a,b)=>a.p.replace(/-/g,"").localeCompare(b.p.replace(/-/g,"")))}
+function partHtml(){const r=partRows();return`<p class="small mute" style="margin:6px 0">${r.length} parts</p>`+r.slice(0,150).map(x=>`<div class="srow"><div><b>${esc(x.p)}</b> <span class="small mute">${KN[x.k]}</span><div class="small">${esc(x.m)}</div></div><div class="ctl small mute">${esc(x.ex)}</div></div>`).join("")+(r.length>150?`<p class="small mute">Type in the search box to narrow the list.</p>`:"")}
+function vMParts(){
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Word parts</h2><p class="mute small" style="margin:0 0 8px">Every prefix, root and suffix in the lessons.</p>
+ <div class="seg" role="group" style="display:flex;margin-bottom:10px">${[["all","All"],["p","Prefixes"],["r","Roots"],["s","Suffixes"]].map(x=>`<button class="${MPF.k===x[0]?"on":""}" style="flex:1" data-act="mpk" data-k="${x[0]}">${x[1]}</button>`).join("")}</div>
+ <input type="text" id="mpq" placeholder="Search a part or a meaning" autocomplete="off" value="${esc(MPF.q)}"><div id="mpl">${partHtml()}</div><div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("m","parts")}
+function wordsHtml(){const q=MWQ.trim().toLowerCase();let h="";MU.forEach((U,u)=>{if(!munitOpen(u))return;const ws=U.W.map((W,j)=>({W,i:Math.floor(j/2)})).filter(x=>!q||x.W.w.toLowerCase().includes(q)||x.W.m.toLowerCase().includes(q));if(!ws.length)return;h+=`<h3 class="ptools">Unit ${u+1}: ${esc(U.t)}</h3>`+ws.map(x=>`<button class="srow" style="width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit" data-act="lesson" data-u="${u}" data-i="${x.i}"><div><b>${esc(x.W.w)}</b><div class="small mute">${esc(x.W.m)}</div></div><div class="ctl small mute">Lesson ${x.i+1}</div></button>`).join("")});return h||`<p class="mute">No words found.</p>`}
+function vMWords(){
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>All words</h2><p class="mute small" style="margin:0 0 8px">Every word from the units you can open. Tap one to open its lesson.</p><input type="text" id="mwq" placeholder="Search a word or a meaning" autocomplete="off" value="${esc(MWQ)}"><div id="mwl">${wordsHtml()}</div><div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("m","words")}
+function mquizQs(){
+ let pool=partList(true);if(pool.length<6)pool=partList(false);const all=partList(false),qs=[];
+ for(let n=0;n<10;n++){const p=pool[Math.floor(Math.random()*pool.length)];
+  if(n%3!==2){const ds=shuffle(all.filter(x=>x.k===p.k&&x.m!==p.m)).slice(0,3).map(x=>x.m);qs.push({...mcq(`What does the ${KN[p.k].toLowerCase()} “${p.p}” mean?`,p.m,ds),speak:p.ex,why:`Example word: ${p.ex}.`})}
+  else{const ws=allWordsM().filter(w=>w.P.some(x=>x.k===p.k&&x.p===p.p)),w=ws[Math.floor(Math.random()*ws.length)],x=w.P.find(z=>z.k===p.k&&z.p===p.p),ds=shuffle(all.filter(z=>z.k===p.k&&z.p!==p.p)).slice(0,3).map(z=>z.p);qs.push({...mcq(`In “${w.w}”, which part is the ${KN[p.k].toLowerCase()}?`,x.p,ds),speak:w.w,why:`${x.p} means “${x.m}”.`})}}
+ return qs}
+function sfixQs(){
+ let pool=[];SU.forEach(U=>U.L.forEach(l=>l.ex.forEach(x=>{const c=x.replace(/\[(.*?)\]/g,"$1").replace(/\s+([,.!?])/g,"$1").replace(/\s+/g," ").trim();if(/^[A-Z]/.test(c)&&/[.?!]$/.test(c)&&c.split(" ").length>=4&&!/^Check/.test(c))pool.push(c)})));
+ pool=[...new Set(pool)];
+ const bad=[s=>s[0].toLowerCase()+s.slice(1),s=>s.replace(/[.?!]$/,""),s=>{const w=s.split(" ");if(w.length<4)return s;const i=1+Math.floor(Math.random()*(w.length-2));[w[i],w[i+1]]=[w[i+1],w[i]];return w.join(" ")}];
+ return sample(pool,5).map(c=>{const bs=shuffle(bad.map(f=>f(c)).filter((v,i,a)=>v!==c&&a.indexOf(v)===i)).slice(0,2);return{...mcq("Which sentence is written correctly?",c,bs),why:"Check the capital letter, the end mark and the word order."}})}
+function vSReview(){
+ const rows=[];SU.forEach((U,u)=>U.L.forEach((l,i)=>{if(S.learned[skey(u,i)])rows.push([u,i,l])}));
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Review</h2>${rows.length?`<p class="mute small" style="margin:0 0 8px">Lessons you marked as learned. Tap one to read it again.</p>`+rows.map(([u,i,l])=>`<button class="srow" style="width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit" data-act="slesson" data-u="${u}" data-i="${i}"><div><b>${esc(l.t)}</b><div class="small mute">${esc(l.e)}</div></div><div class="ctl small mute">Unit ${u+1}</div></button>`).join(""):`<div class="card stack"><p style="margin:0">Mark a lesson as learned and it shows here for review.</p><div><button class="btn" data-act="sentUnits">Go to the lessons</button></div></div>`}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("s","review")}
+function vSTests(){
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Unit tests</h2><p class="mute small" style="margin:0 0 8px">10 questions at the end of each unit. Your best score is saved.</p>${SU.map((U,u)=>`<div class="card stack" style="margin-bottom:10px"><b>Unit ${u+1}: ${esc(U.t)}</b><div class="small mute">${S.stest[u]!=null?"Best score: "+S.stest[u]+"%":"Not tried yet"}</div><div><button class="btn sm" data-act="stest" data-u="${u}">Start the test</button></div></div>`).join("")}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("s","tests")}
+function vBReview(){
+ const rows=[];deckList().forEach(D=>D.cards.forEach((c,i)=>{if(!fcSt(D.id).k[i])rows.push([c,D.t])}));
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Review</h2><p class="mute small" style="margin:0 0 8px">Cards you have not marked “I knew it” yet.</p>${rows.slice(0,80).map(([c,d])=>`<div class="srow"><div><b>${esc(c[0])}</b>${trOf(c[0])?` <span class="mute" dir="auto">· ${esc(trOf(c[0]))}</span>`:""}<div class="small mute">${esc(c[1])}</div></div><div class="ctl"><button class="btn ghost sm" data-act="hear" data-w="${esc(c[0])}">🔊</button></div></div>`).join("")||`<p class="mute">You knew every card. Great job!</p>`}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("b","review")}
+function vAReview(){
+ const L=PW[stageOf(S.profile.level||1)],rows=L.filter(x=>!S.acc[x[0]]);
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>Review</h2><p class="mute small" style="margin:0 0 8px">Words you have not said right yet. Tap 🔊 to hear one, then practice it in Say it.</p>${rows.map(x=>`<div class="srow"><div><b>${esc(x[0])}</b><div class="small mute">Sound: ${ATN[x[1]]}</div></div><div class="ctl"><button class="btn ghost sm" data-act="hear" data-w="${esc(x[0])}">🔊</button></div></div>`).join("")||`<p class="mute">You said every word right. 🎉</p>`}${rows.length?`<p><button class="btn" data-act="accTab" data-t="say">Practice saying them</button></p>`:""}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("a","review")}
+function vTMist(){
+ const w=S.wlog.slice(0,60);
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><h2>My mistakes</h2>${w.length?`<p class="mute small" style="margin:0 0 8px">Your latest wrong answers, with the right answer.</p>`+w.map(x=>`<div class="card" style="margin-bottom:8px"><div class="small mute">${esc(x.sec||"")}</div><div>${esc(x.q)}</div><div class="small" style="color:var(--bad)">You: ${esc(x.u||"(nothing)")}</div><div class="small" style="color:var(--good)">Right: ${esc(x.a)}</div></div>`).join("")+(S.missed.length?`<p><button class="btn" data-act="quiz" data-s="review">Practice my mistakes</button></p>`:""):`<div class="card"><p style="margin:0">No wrong answers yet. Keep going!</p></div>`}<div style="height:96px"></div>`;
+ $("#bnav").innerHTML=secBar("t","mist")}
+function autoNav(fn){const m={vMorphUnits:["m","lessons"],vMorphUnit:["m","lessons"],vMorphLesson:["m","lessons"],vSentUnits:["s","lessons"],vSentUnit:["s","lessons"],vSentLesson:["s","lessons"],vLesson:["s","lessons"],vTestIntro:["t","test"],vReport:["t","report"],vDash:["t","prog"]},k=fn&&fn.name;
+ if(!$("#bnav").innerHTML&&m[k])$("#bnav").innerHTML=secBar(m[k][0],m[k][1]);
+ document.body.classList.toggle("hasnav",!!$("#bnav").innerHTML)}
+function go(fn,...a){$("#bnav").innerHTML="";CUR=[fn,a];OM=false;stopTimer();header();fn(...a);autoNav(fn);window.scrollTo(0,0)}
+
+function vWelcome(){
+ const hasOwner=!!S.owner,ac=Object.entries(S.accounts||{});
+ app.innerHTML=`<div class="welcome stack"><div class="hero"><h1>${t("wH").replace("EL",`<span
