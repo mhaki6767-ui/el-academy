@@ -1,0 +1,82 @@
+"seventeen","eighteen","nineteen"];
+const tensW=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function nw(n){if(n<20)return ones[n];if(n<100)return tensW[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"");if(n<1000)return ones[Math.floor(n/100)]+" hundred"+(n%100?" "+nw(n%100):"");return nw(Math.floor(n/1000))+" thousand"+(n%1000?" "+nw(n%1000):"")}
+const WRITE=[
+[["dog",4],["happy",4],["school",4],["friend",4]],
+[["because",6],["tomorrow",6],["beautiful",6],["library",6]],
+[["although",8],["whenever",8],["environment",8],["decide",8]],
+[["nevertheless",10],["consequently",10],["perspective",10],["inevitable",10]]
+];
+const SPELL=[
+[["friend","someone you like and trust"],["because","for the reason that"],["people","more than one person"],["school","where students learn"],["bread","food made from baked dough"],["water","the clear liquid you drink"],["house","a building where people live"],["happy","feeling joy"]],
+[["beautiful","very pretty"],["library","a place with books to borrow"],["different","not the same"],["February","the second month"],["receive","to get something"],["separate","apart from others"],["neighbor","a person who lives near you"],["favorite","liked best"]],
+[["necessary","needed"],["rhythm","a regular beat in music"],["environment","the world around us"],["conscience","your sense of right and wrong"],["embarrass","to make someone feel awkward"],["government","the group that runs a country"],["definitely","without any doubt"],["occurrence","something that happens"]],
+[["accommodate","to make room for"],["miscellaneous","made of many different kinds"],["pronunciation","the way a word is said"],["bureaucracy","a system with many official rules"],["entrepreneur","a person who starts a business"],["conscientious","careful and hard-working"],["maintenance","keeping something in good condition"],["surveillance","close watching"]]
+];
+const ACC=[
+[{k:"s",w:"table",syl:["ta","ble"],st:0},{k:"s",w:"about",syl:["a","bout"],st:1},{k:"s",w:"happy",syl:["hap","py"],st:0},{k:"s",w:"begin",syl:["be","gin"],st:1},{k:"s",w:"apple",syl:["ap","ple"],st:0},{k:"s",w:"away",syl:["a","way"],st:1},{k:"m",w:"café",h:"a small place that serves coffee"},{k:"m",w:"piñata",h:"a paper toy filled with candy"}],
+[{k:"s",w:"banana",syl:["ba","na","na"],st:1},{k:"s",w:"computer",syl:["com","pu","ter"],st:1},{k:"s",w:"family",syl:["fam","i","ly"],st:0},{k:"s",w:"potato",syl:["po","ta","to"],st:1},{k:"s",w:"together",syl:["to","geth","er"],st:1},{k:"s",w:"important",syl:["im","por","tant"],st:1},{k:"m",w:"résumé",h:"a short paper about your jobs and skills"},{k:"m",w:"naïve",h:"innocent; lacking experience"}],
+[{k:"s",w:"photograph",syl:["pho","to","graph"],st:0},{k:"s",w:"photography",syl:["pho","tog","ra","phy"],st:1},{k:"s",w:"education",syl:["ed","u","ca","tion"],st:2},{k:"s",w:"community",syl:["com","mu","ni","ty"],st:1},{k:"s",w:"vegetable",syl:["veg","e","ta","ble"],st:0},{k:"s",w:"necessary",syl:["nec","es","sar","y"],st:0},{k:"m",w:"jalapeño",h:"a spicy green pepper"},{k:"m",w:"fiancée",h:"a woman who is engaged to be married"}],
+[{k:"s",w:"economy",syl:["e","con","o","my"],st:1},{k:"s",w:"photographic",syl:["pho","to","graph","ic"],st:2},{k:"s",w:"refrigerator",syl:["re","frig","er","a","tor"],st:1},{k:"s",w:"university",syl:["u","ni","ver","si","ty"],st:2},{k:"s",w:"characteristic",syl:["char","ac","ter","is","tic"],st:3},{k:"s",w:"mathematics",syl:["math","e","mat","ics"],st:2},{k:"m",w:"cliché",h:"an overused phrase"},{k:"m",w:"façade",h:"the front of a building, or a false appearance"}]
+];
+const PASS=[
+{t:"Mia has a small garden. She plants seeds in the spring. Every day she gives them water. In summer, the flowers are red and yellow.",q:[["When does Mia plant seeds?","In the spring",["In the winter","In the fall"]],["What does she give the seeds every day?","Water",["Candy","Sunlight only"]],["What colors are the flowers?","Red and yellow",["Blue and green","Pink and white"]]]},
+{t:"The library near Omar’s house opens at nine o’clock. Omar goes there every Saturday because he loves adventure stories. Last week, he borrowed three books and finished one on the bus ride home.",q:[["Why does Omar go to the library?","He loves adventure stories",["He works there","It is near his school"]],["How many books did he borrow last week?","Three",["One","Nine"]],["Where did he finish one book?","On the bus",["At school","In the library"]]]},
+{t:"Honeybees communicate by dancing. When a bee finds flowers, it returns to the hive and moves in a pattern that shows direction and distance. Other bees watch closely and then fly to the food. Scientists have studied this behavior for decades.",q:[["What is the main idea?","Bees use dancing to share where food is",["Bees cannot find flowers","Scientists keep bees as pets"]],["In this passage, “communicate” means…","share information",["fight","hide"]],["Who has studied this behavior?","Scientists",["Gardeners","Children"]]]},
+{t:"Although the printing press was invented in the fifteenth century, its effects reached far beyond books. Ideas spread quickly across borders, literacy rose, and ordinary people gained access to knowledge once reserved for the wealthy. Consequently, societies began to question traditional authority.",q:[["What is the main idea?","The printing press changed how knowledge and society developed",["Books were always cheap","Only the wealthy liked reading"]],["In this passage, “consequently” means…","as a result",["in contrast","for example"]],["Which detail shows who benefited?","Ordinary people gained access to knowledge",["Books became heavier","Borders were closed"]]]}
+];
+const TIERS=[
+{id:"common",name:"Common Premium",c:"#8a94a6",perks:["Daily streak counter"]},
+{id:"uncommon",name:"Uncommon Premium",c:"#2fa36b",perks:["2 tries on every test","Hints during practice"]},
+{id:"rare",name:"Rare Premium",c:"#2f7be8",perks:["3 tries on every test","Score report you can copy"]},
+{id:"epic",name:"Epic Premium",c:"#8a4de0",perks:["4 tries on every test","My words: your own spelling lists","Timed spelling bee"]},
+{id:"legendary",name:"Legendary Premium",c:"#f08a1c",perks:["5 tries on every test","Writing tips after each sentence"]},
+{id:"mythical",name:"Mythical Premium",c:"#e0357a",perks:["7 tries on every test","Progress dashboard","Test breakdown by skill"]},
+{id:"universal",name:"Universal Premium",c:"#a9b8ff",perks:["Unlimited test tries","Mixed challenge round","Every feature from every tier"]}
+];
+
+/* ---------- question builders ---------- */
+const mcq=(q,c,w)=>({t:"mc",q,a:c,opts:shuffle([c,...w])});
+function misspell(w){const lw=w.toLowerCase(),out=new Set();let guard=0;while(out.size<2&&guard++<60){const i=1+Math.floor(Math.random()*(lw.length-2)),r=Math.random();let v;if(r<.4&&lw[i]!==lw[i+1])v=lw.slice(0,i)+lw[i+1]+lw[i]+lw.slice(i+2);else if(r<.7)v=lw.slice(0,i)+lw.slice(i+1);else v=lw.slice(0,i)+lw[i]+lw.slice(i);if(v!==lw)out.add(v)}return[...out]}
+function badSentences(s){const out=new Set();out.add(s[0].toLowerCase()+s.slice(1));out.add(s.replace(/[.?!]$/,""));const w=s.split(" ");if(w.length>3){const i=1+Math.floor(Math.random()*(w.length-3));if(w[i]!==w[i+1]){const x=w.slice();[x[i],x[i+1]]=[x[i+1],x[i]];out.add(x.join(" "))}}return[...out].filter(v=>v!==s).slice(0,2)}
+function vocabQ(st,item){const others=WORDS[st].filter(x=>x[0]!==item[0]).map(x=>x[0]);return mcq(`Which word means “${item[1]}”?`,item[0],sample(others,3))}
+function whereQ(part,passage,pos,full){const O=["At the beginning","In the middle","At the end"],W=["at the beginning","in the middle","at the end"];return{t:"mc",q:"Where do we put “"+part+"”?",passage,a:O[pos],opts:O.slice(),fixed:1,why:"We put “"+part+"” "+W[pos]+": "+full}}
+function whereFromTriple(tr,k){const full=tr.join(" ").replace(/\s+/g," ").trim(),ps=tr.map((x,i)=>i===k?"_____":x).join(" ").replace(/\s+/g," ").trim();return whereQ(tr[k].replace(/[.,!?]+$/,""),ps,k,full)}
+function whereQuick(st){let pool=[];for(let s2=0;s2<=st;s2++)SENT_BUILD[s2].ex.forEach(tr=>[0,1,2].forEach(k=>pool.push(whereFromTriple(tr,k))));const cur=SENT_BUILD[st].ex.flatMap(tr=>[0,1,2].map(k=>whereFromTriple(tr,k)));return sample(cur.concat(sample(pool,8)).filter((q,i,a)=>a.findIndex(z=>z.passage===q.passage)===i),5)}
+function orderQ(s){let w=s.split(" "),sh=w,g=0;do{sh=shuffle(w)}while(sh.join(" ")===s&&g++<20);return{t:"order",q:"Put the words in order to make a correct sentence.",words:sh,ans:s}}
+function numQs(L){const[lo,hi]=NUMR[stageOf(L)][lvIn(L)],set=new Set();while(set.size<5)set.add(lo+Math.floor(Math.random()*(hi-lo+1)));return[...set].map(n=>({t:"type",q:`Write ${n.toLocaleString("en-US")} in words.`,ans:nw(n),hint:"Use hyphens for 21–99, like forty-seven. Do not write “and”."}))}
+function build(sec,L){
+ const st=stageOf(L);
+ switch(sec){
+  case "morph":return pick(MORPH[st],L,5).map(([q,c,w])=>mcq(q,c,w));
+  case "sent":return whereQuick(st);
+  case "words":return pick(WORDS[st],L,5).map(i=>vocabQ(st,i));
+  case "nums":return numQs(L);
+  case "write":return[0,1,2].map(k=>{const[w,min]=WRITE[st][(lvIn(L)+k)%4];return{t:"write",w,min,q:`Write one complete sentence using the word “${w}”.`}});
+  case "spell":return pick(SPELL[st],L,5).map(([w,d])=>({t:"type",q:`Spell the word that means: ${d}.`,ans:w,speak:w,hint:`${w.length} letters`,strict:true}));
+  case "mquiz":return mquizQs();
+  case "sfix":return sfixQs();
+  case "accent":return pick(ACC[st],L,5).map(a=>a.k==="s"?{...mcq(`Which syllable is stressed in “${a.syl.join("·")}”?`,`${a.st+1}. ${a.syl[a.st]}`,a.syl.map((s,i)=>`${i+1}. ${s}`).filter((_,i)=>i!==a.st)),speak:a.w}:{t:"type",q:`Type this word with its accent mark: “${a.w.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}”, ${a.h}.`,ans:a.w,speak:a.w,keys:true,strict:true,hint:"A missing or wrong accent mark makes the answer wrong."});
+  case "test":{
+   const P=PASS[st],qs=[];
+   P.q.forEach(([q,c,w])=>{const m=mcq(q,c,w);m.passage=P.t;m.cat="Reading";qs.push(m)});
+   pick(MORPH[st],L,3).forEach(([q,c,w])=>qs.push(Object.assign(mcq(q,c,w),{cat:"Morphemes"})));
+   sample(SENT[st],2).forEach(s=>qs.push(Object.assign(mcq("Which sentence is written correctly?",s,badSentences(s)),{cat:"Sentences"})));
+   sample(WORDS[st],2).forEach(i=>qs.push(Object.assign(vocabQ(st,i),{cat:"Vocabulary"})));
+   sample(SPELL[st],2).forEach(([w])=>qs.push(Object.assign(mcq("Which spelling is correct?",w.toLowerCase(),misspell(w)),{cat:"Spelling"})));
+   return qs}
+  case "challenge":return["morph","sent","words","spell","nums","accent"].flatMap(k=>build(k,L).slice(0,2));
+  case "bee":return sample(SPELL[st],8).map(([w,d])=>({t:"type",q:`Spell the word that means: ${d}.`,ans:w,speak:w,hint:`${w.length} letters`,strict:true}));
+  case "mywords":return sample(S.words,8).map(x=>({t:"type",q:x.d?`Spell the word that means: ${x.d}.`:"Listen and spell the word.",ans:x.w,speak:x.w,hint:`${x.w.length} letters`,strict:true}));
+  case "review":return S.missed.slice(0,10).map(q=>q.opts?{...q,opts:shuffle(q.opts)}:q);
+ }
+}
+const SECTIONS=new Proxy({},{get:(_,k)=>t("s_"+k)});
+
+/* ---------- header, views ---------- */
+/* ---------- languages (menus and buttons only; the English lessons stay English) ---------- */
+const LANGS=[["en","English"],["es","Español"],["fr","Français"],["pt","Português"],["ar","العربية"],["zh","中文"],["hi","हिन्दी"],["vi","Tiếng Việt"],["ru","Русский"]];
+const I18N={
+en:{s_stest:"Unit test",s_wrongs:"Wrong answers",s_mquiz:"Word parts quiz",s_sfix:"Fix the sentence",owner:"Owner",level:"Level",premium:"Premium",ownerTools:"Owner tools",settings:"Settings",setLang:"Language",wH:"Learn the EL, one level at a time.",wP:"16 levels, 5 ways to practice, and a test that feels like the real one.",askName:"What is your name?",typeName:"Type your name",cont:"Continue",areOwner:"Are you the owner?",signIn:"Sign in",setupOwner:"Set up owner access",hi:"Hi, {n}.",askLevel:"What’s your level on the EL?",easy:"Easy",medium:"Medium",hard:"Hard",expert:"Expert",pick:"Pick one, {n}.",change:"Change level",h_morph:"Morphemes",h_sent:"Making sentences",h_basics:"The basics",h_accsp:"Accent and spelling",h_test:"The test",h_results:"Results",s_morph:"Morpheme lessons",s_sent:"Making sentences",s_words:"Words",s_nums:"Numbers",s_write:"Writing sentences",s_spell:"Spelling",s_accent:"Accent",s_test:"Practice test",s_review:"Review missed",s_bee:"Spelling bee",s_mywords:"My words",s_challenge:"Mixed challenge",back:"Back",check:"Check",next:"Next",finish:"Finish",results:"See results",leave:"Leave",hear:"Hear the word",again:"Start over",retry:"Try again",backLvl:"Back to level {n}",question:"Question {a} of {b}",setNote:"Pick the language for menus and buttons. The lessons and questions stay in English, because that is what you are learning.",pTitle:"Premium",pSub:"Seven tiers, from Common to Universal. Each tier includes everything in the tiers below it.",pWait:"Premium opens when the owner comes in.",pWait2:"Every tier stays locked until the owner signs in on this browser.",imOwner:"I’m the owner",locked:"Locked",useTier:"Use this tier",active:"Active",welcomeOwner:"Welcome, {n}. You are the owner, so every tier is unlocked for you.",tierActive:"{t} is now active."},
+es:{owner:"Propietario",level:"Nivel",premium:"Premium",ownerTools:"Herramientas",settings:"Ajustes",setLang:"Idioma",wH:"Aprende el EL, un nivel a la vez.",wP:"16 niveles, 5 formas de practicar y un examen como el de verdad.",askName:"¿Cómo te llamas?",typeName:"Escribe tu nombre",cont:"Continuar",areOwner:"¿Eres el propietario?",signIn:"Iniciar sesión",setupOwner:"Configurar acceso de propietario",hi:"Hola, {n}.",askLevel:"¿Cuál es tu nivel en el EL?",easy:"Fácil",medium:"Medio",hard:"Difícil",expert:"Experto",pick:"Elige uno, {n}.",change:"Cambiar nivel",h_morph:"Morfemas",h_sent:"Formar oraciones",h_basics:"Lo básico",h_accsp:"Acentos y ortografía",h_test:"El examen",s_morph:"Lecciones de morfemas",s_sent:"Formar oraciones",s_words:"Palabras",s_nums:"Números",s_write:"Escribir oraciones",s_spell:"Ortografía",s_accent:"Acentos",s_test:"Examen de práctica",back:"Atrás",check:"Comprobar",next:"Siguiente",finish:"Terminar",results:"Ver resultados",leave:"Salir",hear:"Escuchar la palabra",again:"Empezar de nuevo",retry:"Intentar otra vez",backLvl:"Volver al nivel {n}",question:"Pregunta {a} de {b}",setNote:"Elige el idioma de los menús y botones. Las lecciones y preguntas siguen en inglés, porque eso es lo que estás aprendiendo.",pTitle:"Premium",pSub:"Siete niveles, de Común a Universal. Cada nivel incluye todo lo de los niveles inferiores.",pWait:"Premium se abre cuando entra el propietario.",pWait2:"Todos los niveles siguen bloqueados hasta que el propietario inicie sesión en este navegador.",imOwner:"Soy el propietario",locked:"Bloqueado",useTier:"Usar este nivel",active:"Activo",welcomeOwner:"Bienvenido, {n}. Eres el propietario, así que todos los niveles están desbloqueados.",tierActive:"{t} está activo."},
+fr:{owner:"Propriétaire",level:"Niveau",premium:"Premium",ownerTools:"Outils",settings:"Réglages",setLang:"Langue",wH:"Apprenez l’EL, un niveau à la fois.",wP:"16 niveaux, 5 façons de s’entraîner et un test comme le vrai.",askName:"Comment vous appelez-vous ?",typeName:"Écrivez votre prénom",cont:"Continuer",areOwner:"Êtes-vous le propriétaire ?",signIn:"Se connecter",setupOwner:"Configurer l’accès propriétaire",hi:"Bonjour, {n}.",askLevel:"Quel est votre niveau en EL ?",easy:"Facile",medium:"Moyen",hard:"Difficile",expert:"Expert",pick:"Choisissez, {n}.",change:"Changer de niveau",h_morph:"Morphèmes",h_sent:"Faire des phrases",h_basics:"Les bases",h_accsp:"Accents et orthographe",h_test:"Le test",s_morph:"Leçons de morphèmes",s_sent:"Faire des phrases",s_words:"Mots",s_nums:"Nombres",s_write:"Écrire des phrases",s_spell:"Orthographe",s_accent:"Accents",s_test:"Test d’entraînement",back:"Retour",check:"Vérifier",next:"Suivant",finish:"Terminer",results:"Voir les résultats",leave:"Quitter",hear:"Écouter le mot",again:"Recommencer",retry:"Réessayer",b
