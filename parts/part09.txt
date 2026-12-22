@@ -1,0 +1,125 @@
+ class="dw">EL</span>`)}</h1><p>${t("wP")}</p></div>
+ <div class="card stack">${langChips()}<label class="f" for="nm">Account name<input type="text" id="nm" autocomplete="username" autocapitalize="off" maxlength="20" placeholder="Type an account name"></label>
+ <label class="f" for="pw">Password<input type="password" id="pw" autocomplete="current-password" maxlength="40" placeholder="At least 4 characters"></label>
+ <label class="small mute" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="showpw" data-act="showpw" style="width:auto"> Show password</label>
+ <div id="err" class="small" style="color:var(--bad)" role="alert"></div>
+ <button class="btn" data-act="start">${t("cont")}</button>
+ <p class="small mute" style="margin:0">No email needed. New name and password make a new account. The same name and password sign you back in. Accounts are saved on this device only. If you forget a password, the owner can reset it.</p>
+ ${ac.length?`<div><div class="small mute" style="margin-bottom:6px;font-weight:700">Accounts on this device</div><div class="chips">${ac.map(([id,a])=>`<button class="chip2 acch" data-act="pickAcc" data-id="${esc(id)}">${avatar(a.name,id,false)}${esc(a.name)}</button>`).join("")}</div></div>`:""}
+ <p class="small mute" style="margin:0">${t("areOwner")} <button class="back" style="margin:0" data-act="${hasOwner?"ownerLoginV":"ownerSetupV"}">${hasOwner?t("signIn"):t("setupOwner")}</button></p></div></div>`;
+ const n=$("#nm");if(n)n.focus();
+}
+function vOwnerSetup(){
+ app.innerHTML=`<div class="welcome stack"><button class="back" data-act="goHome">← ${t("back")}</button><div class="card stack"><h2>Set up owner access</h2>
+ <p class="mute" style="margin:0">Pick a name and a passcode. This browser will recognize you as the owner and unlock every Premium tier.</p>
+ <label class="f" for="on">Your name<input type="text" id="on" maxlength="30"></label>
+ <label class="f" for="op">Passcode (at least 4 characters)<input type="password" id="op" autocomplete="new-password"></label>
+ <label class="f" for="op2">Type the passcode again<input type="password" id="op2" autocomplete="new-password"></label>
+ <div id="err" class="small" style="color:var(--bad)" role="alert"></div>
+ <button class="btn" data-act="ownerSave">Save owner access</button>
+ <p class="small mute" style="margin:0">Saved in this browser only. It is a convenience lock, not bank-grade security, so use a passcode you do not use anywhere else.</p></div></div>`;
+ $("#on").focus();
+}
+function vOwnerLogin(){
+ app.innerHTML=`<div class="welcome stack"><button class="back" data-act="goHome">← ${t("back")}</button><div class="card stack"><h2>Owner sign in</h2>
+ <label class="f" for="lp">Passcode<input type="password" id="lp" autocomplete="current-password"></label>
+ <div id="err" class="small" style="color:var(--bad)" role="alert"></div>
+ <button class="btn" data-act="ownerLogin">Sign in</button></div></div>`;
+ $("#lp").focus();
+}
+function vReception(){
+ const nm=esc(S.profile.name),cur=stageOf(S.profile.level||1);
+ app.innerHTML=`<div class="pick"><div class="pickcard"><h2>${t("hi",{n:`<span class="dw">${nm}</span>`})}</h2><p>${t("askLevel")}</p><div class="dlist">${DIFF.map((d,i)=>{const n=[1,2,3,4].filter(k=>levelDone(i*4+k)).length;return`<button class="dbtn ${S.profile.level&&cur===i?"cur":""}" data-act="diff" data-d="${i}"><b>${t(d)}</b><span>${n}/4</span></button>`}).join("")}</div></div></div>`;
+}
+function secDone(L,k){return((S.progress[L]||{})[k]||0)>=70}
+function doneCount(L){const c=k=>secDone(L,k);return[c("sent"),c("words")&&c("nums")&&c("write"),c("spell")&&c("accent"),c("test")].filter(Boolean).length}
+const learnedKey=(u,i)=>"m"+u+"-"+i;
+const nL=u=>MU[u].W.length/2;
+const learnedIn=u=>[...Array(nL(u)).keys()].filter(i=>S.learned[learnedKey(u,i)]).length;
+const learnedAll=()=>MU.reduce((a,_,u)=>a+learnedIn(u),0);
+const munitOpen=u=>u===0||!!MU[u].free||learnedIn(u-1)===nL(u-1);
+const skey=(u,i)=>"s"+u+"-"+i;
+const sIn=u=>[...Array(25).keys()].filter(i=>S.learned[skey(u,i)]).length;
+const sAll=()=>SU.reduce((a,_,u)=>a+sIn(u),0);
+const hl=x=>esc(x).replace(/\[(.*?)\]/g,(m,a)=>`<b class="hl">${a.trim()?a:"…"}</b>`);
+function toolsHtml(){
+ if(!isOwner())return`<p class="small mute" style="margin-top:18px">Premium tools open when the owner comes in.</p>`;
+ return`<h3 class="ptools">Premium tools</h3><div class="secs compact">${[["report","Score report",2,""],["mywords",t("s_mywords"),3,S.words.length?S.words.length+" words":""],["bee",t("s_bee"),3,""],["dash","Progress dashboard",5,""],["challenge",t("s_challenge"),6,""]].map(f=>has(f[2])?`<button class="sec" data-act="feat" data-f="${f[0]}"><h3>${f[1]}</h3>${f[3]?`<span class="done">${f[3]}</span>`:""}</button>`:`<div class="sec lockd"><h3>${f[1]}</h3><span class="small mute">Needs ${TIERS[f[2]].name}</span></div>`).join("")}</div>`;
+}
+function wotd(){try{const c=allDeck().cards,w=c[Math.floor(Date.now()/864e5)%c.length],tr=trOf(w[0]);return`<div class="note" style="margin-top:14px"><div class="small mute" style="font-weight:700">Word of the day</div><b style="font-size:18px">${esc(w[0])}</b>${tr?` <span class="mute" dir="auto">· ${esc(tr)}</span>`:""}<div class="small">${esc(w[1])}</div>${w[2]?`<div class="small mute">“${esc(w[2])}”</div>`:""}</div>`}catch(e){return""}}
+function vHome(){
+ const L=S.profile.level,d=stageOf(L),c=k=>secDone(L,k);
+ const b=[c("words"),c("nums"),c("write")].filter(Boolean).length,a=[c("spell"),c("accent")].filter(Boolean).length,ln=learnedAll();
+ const cards=[["morph",t("h_morph"),ln?`${ln} of ${MU.reduce((a,_,u)=>a+nL(u),0)} learned`:""],["sent",t("h_sent"),sAll()?`${sAll()} of ${SU.length*25} learned`:""],["basics",t("h_basics"),b?`${b} of 3 passed`:""],["accsp",t("h_accsp"),a?`${a} of 2 passed`:""],["test",t("h_test"),c("test")?"Passed":""],["results",t("h_results"),`${S.stats.r} right · ${S.stats.w} wrong`]];
+ app.innerHTML=`<div class="pick"><div class="pickcard"><h2><span class="dw">${t(DIFF[d])}</span></h2><p>${t("pick",{n:esc(S.profile.name)})}</p><div class="dlist">${cards.map(x=>`<button class="dbtn" data-act="sec" data-s="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join("")}</div>${wotd()}<p style="margin:16px 0 0"><button class="back" style="margin:0" data-act="reception">${t("change")}</button></p></div></div>`;
+}
+function vResults(){
+ const r=S.stats.r,w=S.stats.w,tot=r+w,acc=tot?Math.round(r/tot*100):0;
+ const rows=DIFF.map((d,i)=>`<div class="card" style="margin-top:12px"><b>${t(d)}</b>${[1,2,3,4].map(k=>{const L=i*4+k,ls=S.lstats[L]||{r:0,w:0},done=levelDone(L),op=unlocked(L);return`<div class="lrow2"><button class="lname" data-act="lvl" data-l="${L}" ${op?"":"disabled"}>${t(d)} ${k}${S.profile.level===L?" (current)":""}</button><span class="st ${done?"ok":""}">${done?"Done":op?"Open":"Locked"}</span><div class="lsub"><span class="mute small">${ls.r} right</span>${ls.w>0?`<button class="wbtn" data-act="wrongs" data-l="${L}">${ls.w} wrong ›</button>`:`<span class="mute small">0 wrong</span>`}</div></div>`}).join("")}</div>`).join("");
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><div class="hero" style="padding-top:0"><h1><span class="dw">${t("h_results")}</span></h1></div>
+ <div class="tiles"><div class="tile"><b style="color:var(--good)">${r}</b><span>Right answers</span></div><button class="tile tilebtn" data-act="wrongsAll" aria-label="Show my wrong answers"><b style="color:var(--bad)">${w}</b><span>Wrong answers ›</span></button><div class="tile"><b>${acc}%</b><span>Accuracy</span></div><div class="tile"><b>${S.streak.n}</b><span>Day streak</span></div></div>
+ <h3 class="ptools">Your levels</h3><p class="small mute" style="margin:0">Tap “wrong” on a level to see the answers you missed.</p>${rows}${toolsHtml()}`;
+}
+function vMorphUnits(){
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><div class="hero" style="padding-top:0"><h1>Morpheme lessons</h1><p>${MU.length} units, 2 words in every lesson. Unit ${MU.length} is always open and has ${nL(MU.length-1)} lessons. Finish a unit to open the next one.</p></div>
+ <div class="units">${MU.map((U,u)=>{const open=munitOpen(u),n=learnedIn(u);return`<button class="unit ${open?"":"locked"}" data-act="unit" data-u="${u}"><span class="n">${open?u+1:"🔒"}</span><span><b>Unit ${u+1}: ${esc(U.t)}</b><br><span class="mute small">${open?esc(U.d):"Finish Unit "+u+" to open this one"}</span></span><span class="small mute">${n}/${nL(u)}</span></button>`}).join("")}</div>`;
+}
+function vMorphUnit(u){
+ if(!munitOpen(u)){toast("Finish Unit "+u+" first.");return}
+ const U=MU[u];
+ app.innerHTML=`<button class="back" data-act="morphUnits">← All units</button><div class="hero" style="padding-top:0"><h1>Unit ${u+1}</h1><p>${esc(U.t)}. ${learnedIn(u)} of ${nL(u)} learned.${learnedIn(u)===nL(u)&&u<MU.length-1?" Unit "+(u+2)+" is open.":""}</p></div><div class="lgrid">${[...Array(nL(u)).keys()].map(i=>`<button class="ls ${S.learned[learnedKey(u,i)]?"on":""}" data-act="lesson" data-u="${u}" data-i="${i}"><small>Lesson ${i+1}</small><b>${esc(U.W[2*i].w)}<br>${esc(U.W[2*i+1].w)}</b></button>`).join("")}</div>`;
+}
+const KIND={p:"prefix",r:"root",s:"suffix"},KHINT={p:"goes at the start",r:"the main part",s:"goes at the end"};
+function wordCard(W){
+ return`<article class="card stack wcard"><div class="wtop"><h2 class="mbig2">${esc(W.w)}</h2><button class="btn alt sm" data-act="hear" data-w="${esc(W.w)}">${t("hear")}</button></div>
+ <div class="parts">${W.P.map(x=>`<span class="pt pt-${x.k}"><b>${esc(x.p)}</b><small>${KIND[x.k]}</small></span>`).join('<i>+</i>')}</div>
+ <ul class="pl">${W.P.map(x=>`<li><b class="k-${x.k}">${esc(x.p)}</b> is a ${KIND[x.k]} (${KHINT[x.k]}). It means “${esc(x.m)}”.</li>`).join("")}</ul>
+ <p style="margin:0">Put together, <b>${esc(W.w)}</b> means <b>${esc(W.m)}</b>.</p><p class="note" style="margin:0">“${esc(W.e)}”</p></article>`;
+}
+function vMorphLesson(u,i){
+ if(!munitOpen(u)){go(vMorphUnits);return}
+ CUR=[vMorphLesson,[u,i]];
+ const U=MU[u],ws=[U.W[2*i],U.W[2*i+1]],on=S.learned[learnedKey(u,i)];
+ let rv="";
+ if(i>0){const seen={},ps=[];[U.W[2*i-2],U.W[2*i-1]].forEach(W=>W.P.forEach(x=>{if(!seen[x.p]){seen[x.p]=1;ps.push(x)}}));
+  rv=`<section class="card stack"><h3 style="margin:0">Review: what you learned last lesson</h3><p class="small mute" style="margin:0">Tap a word part to check what it means.</p><div class="chips">${ps.map(x=>`<button class="rv" data-act="reveal"><b>${esc(x.p)}</b><span class="rvm"> = ${esc(x.m)}</span></button>`).join("")}</div></section>`}
+ app.innerHTML=`<button class="back" data-act="unit" data-u="${u}">← Unit ${u+1}</button><div class="mute small" style="margin:0 0 8px">Unit ${u+1} · Lesson ${i+1} of ${nL(u)}</div>${ws[0].f?`<section class="card stack" style="margin:0 0 10px"><b>${esc(ws[0].f.t)}</b><p class="small mute" style="margin:0">${esc(ws[0].f.n)}</p></section>`:""}
+ <p class="small mute" style="margin:0 0 10px">A <b>prefix</b> goes at the start of a word. A <b>root</b> is the main part. A <b>suffix</b> goes at the end.</p>
+ <div class="stack">${rv}${wordCard(ws[0])}${wordCard(ws[1])}
+ <div class="row"><button class="btn ${on?"alt":""}" data-act="toggleLearned" data-u="${u}" data-i="${i}">${on?"Learned ✓ (tap to undo)":"Mark as learned"}</button></div>
+ <div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="lesson" data-u="${u}" data-i="${i-1}" ${i===0?"disabled":""}>← Previous</button><button class="btn ghost" data-act="lesson" data-u="${u}" data-i="${i+1}" ${i===nL(u)-1?"disabled":""}>Next →</button></div></div>`;
+}
+function vSentUnits(){
+ app.innerHTML=`<button class="back" data-act="goHome">← ${t("backLvl",{n:lvName(S.profile.level)})}</button><div class="hero" style="padding-top:0"><h1>Making sentences</h1><p>${SU.length} units, 25 lessons in each, and a test at the end of every unit. Play any unit you like.</p></div>
+ <div class="units">${SU.map((U,u)=>`<button class="unit" data-act="sunit" data-u="${u}"><span class="n">${u+1}</span><span><b>Unit ${u+1}: ${esc(U.t)}</b><br><span class="mute small">${esc(U.d)}${S.stest[u]!=null?" · Test best "+S.stest[u]+"%":""}</span></span><span class="small mute">${sIn(u)}/25</span></button>`).join("")}</div>
+ <p style="margin-top:18px"><button class="btn ghost sm" data-act="quiz" data-s="sent">Quick practice: 5 questions for my level</button></p>`;
+}
+function vSentUnit(u){
+ const U=SU[u];
+ app.innerHTML=`<button class="back" data-act="sentUnits">← All units</button><div class="hero" style="padding-top:0"><h1>Unit ${u+1}</h1><p>${esc(U.t)}. ${sIn(u)} of 25 learned.</p></div><div class="lgrid">${U.L.map((x,i)=>`<button class="ls ${S.learned[skey(u,i)]?"on":""}" data-act="slesson" data-u="${u}" data-i="${i}"><small>Lesson ${i+1}</small><b>${esc(x.t)}</b></button>`).join("")}</div>
+ <div class="card stack" style="margin-top:16px"><h3 style="margin:0">Unit ${u+1} test</h3><p class="mute" style="margin:0">10 questions to see how you are doing. Put the words in order.${S.stest[u]!=null?" Your best: "+S.stest[u]+"%.":""}</p><div><button class="btn" data-act="stest" data-u="${u}">Take the unit test</button></div></div>`;
+}
+function vSentLesson(u,i){
+ CUR=[vSentLesson,[u,i]];
+ const U=SU[u],x=U.L[i],on=S.learned[skey(u,i)];
+ app.innerHTML=`<button class="back" data-act="sunit" data-u="${u}">← Unit ${u+1}</button><article class="card stack"><div class="mute small">Unit ${u+1} · Lesson ${i+1} of 25</div><h1 class="mbig3">${esc(x.t)}</h1><p style="margin:0">${esc(x.e)}</p>
+ <h3 style="margin:6px 0 0">Examples</h3><div class="sbexs">${x.ex.map(e=>`<div class="sbex2">${hl(e)}</div>`).join("")}</div>
+ <div class="row"><button class="btn ${on?"alt":""}" data-act="stoggle" data-u="${u}" data-i="${i}">${on?"Learned ✓ (tap to undo)":"Mark as learned"}</button></div>
+ <div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="slesson" data-u="${u}" data-i="${i-1}" ${i===0?"disabled":""}>← Previous</button>${i===24?`<button class="btn" data-act="stest" data-u="${u}">Unit test →</button>`:`<button class="btn ghost" data-act="slesson" data-u="${u}" data-i="${i+1}">Next →</button>`}</div></article>`;
+}
+function sentTestQs(u){
+ const st=stageOf(S.profile.level||1);let pool=[];
+ SU[u].L.forEach(l=>l.ex.forEach(x=>{const m=x.match(/\[(.*?)\]/g);if(!m||m.length!==1)return;const part=m[0].slice(1,-1).trim();if(!/[A-Za-z]/.test(part))return;
+  const i=x.indexOf(m[0]),bef=x.slice(0,i).replace(/\[|\]/g,"").trim(),aft=x.slice(i+m[0].length).replace(/\[|\]/g,"").trim();
+  const full=(bef+" "+part+" "+aft).replace(/\s+([,.!?])/g,"$1").replace(/\s+/g," ").trim();if(full.split(" ").length<3||/^Check/.test(full))return;
+  const pos=!bef?0:(!aft.replace(/[.,!?"“”]/g,"").trim()?2:1);
+  pool.push({n:full.split(" ").length,q:whereQ(part,(bef+" _____ "+aft).replace(/\s+([,.!?])/g,"$1").replace(/\s+/g," ").trim(),pos,full)})}));
+ pool=pool.filter((o,i,a)=>a.findIndex(z=>z.q.passage===o.q.passage)===i).sort((a,b)=>a.n-b.n);
+ const n=pool.length,cut=[[0,.5],[0,.75],[.25,1],[.5,1]][st],sub=pool.slice(Math.floor(n*cut[0]),Math.ceil(n*cut[1])).map(o=>o.q);
+ let qs=[],mid=0;shuffle(sub).forEach(q=>{if(qs.length>=10)return;if(q.a==="In the middle"){if(mid>=4)return;mid++}qs.push(q)});if(qs.length<10){const ex=sample(pool.map(o=>o.q).filter(q=>qs.indexOf(q)<0),10-qs.length);qs=qs.concat(ex)}
+ if(qs.length<10)qs=qs.concat(whereQuick(st)).slice(0,10);
+ return qs;
+}
+const SENT_BUILD=[
+{b:"Start with <b>who or what</b> the sentence is about.",m:"Then say <b>what they do</b>. This is the action word.",e:"Finish with <b>where, how or when</b>.",ex:[["The cat","sat","on the mat."],["My dog","can run","fast."]]},
+{b:"Start with the <b>subject</b>, or with a time phrase like <b>Every morning,</b>.",m:"Put the <b>action</b> in the middle. To join two ideas, use <b>and, but, because, so</b>.",e:"End with the <b>extra detail</b>: place, 
